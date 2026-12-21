@@ -7,7 +7,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "TemaInflacionUY.json",
+      "name": "TemaJPBeritan.json",
       "reportVersionAtImport": "5.55",
       "type": "RegisteredResources"
     }
@@ -30,9 +30,24 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "TemaInflacionUY.json",
-          "path": "TemaInflacionUY.json",
+          "name": "TemaJPBeritan.json",
+          "path": "TemaJPBeritan.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "fondo-1d665b9b1467944c128a.png",
+          "path": "fondo-1d665b9b1467944c128a.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo-7bc3ca68769437ce9864.png",
+          "path": "fondo-7bc3ca68769437ce9864.png",
+          "type": "Image"
+        },
+        {
+          "name": "fondo-ec6ef230f1828039ee79.png",
+          "path": "fondo-ec6ef230f1828039ee79.png",
+          "type": "Image"
         }
       ]
     }

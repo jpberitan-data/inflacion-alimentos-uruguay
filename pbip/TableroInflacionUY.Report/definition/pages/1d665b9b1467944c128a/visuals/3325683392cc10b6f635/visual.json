@@ -22,7 +22,8 @@
                     "value": "Alimentos aporta 1,32 de los 5,04 puntos: es la división que más empuja, aunque su suba no sea la más alta. Transporte (7,7%) y Restaurantes (7,5%) suben más, pero pesan menos en la canasta.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#252423"
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]

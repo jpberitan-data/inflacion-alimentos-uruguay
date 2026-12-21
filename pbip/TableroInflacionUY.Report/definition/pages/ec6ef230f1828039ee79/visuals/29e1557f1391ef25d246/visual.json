@@ -21,9 +21,10 @@
                   {
                     "value": "Inflación de alimentos en Uruguay",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "20pt",
-                      "color": "#252423"
+                      "fontWeight": "normal",
+                      "fontSize": "22pt",
+                      "color": "#F4EFE3",
+                      "fontFamily": "Roboto"
                     }
                   }
                 ]

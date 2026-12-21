@@ -1,0 +1,313 @@
+{
+  "name": "TemaJPBeritan",
+  "dataColors": [
+    "#1E8463",
+    "#BF8A30",
+    "#8A5FA8",
+    "#4F7DB8",
+    "#C25B4A",
+    "#6F8F84",
+    "#D9B66C",
+    "#2E4A40"
+  ],
+  "foreground": "#1E2A26",
+  "foregroundNeutralSecondary": "#5E6B66",
+  "foregroundNeutralTertiary": "#8A948F",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F2EC",
+  "backgroundNeutral": "#E3DED2",
+  "tableAccent": "#1E8463",
+  "hyperlink": "#1E8463",
+  "good": "#1A8F4A",
+  "neutral": "#BF8A30",
+  "bad": "#C0392B",
+  "maximum": "#14563F",
+  "center": "#BF8A30",
+  "minimum": "#E6F1EC",
+  "null": "#C8C4BA",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Roboto",
+      "fontSize": 30,
+      "color": "#14302A"
+    },
+    "title": {
+      "fontFace": "Roboto Medium",
+      "fontSize": 12,
+      "color": "#14302A"
+    },
+    "header": {
+      "fontFace": "Roboto Medium",
+      "fontSize": 11,
+      "color": "#14302A"
+    },
+    "label": {
+      "fontFace": "Roboto",
+      "fontSize": 10,
+      "color": "#5E6B66"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F2EC"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F2EC"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3DED2"
+              }
+            },
+            "radius": 6,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Roboto Medium",
+            "fontSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#14302A"
+              }
+            }
+          }
+        ],
+        "padding": [
+          {
+            "top": 10,
+            "bottom": 10,
+            "left": 14,
+            "right": 14
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5E6B66"
+              }
+            },
+            "fontFamily": "Roboto",
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5E6B66"
+              }
+            },
+            "fontFamily": "Roboto",
+            "gridlineColor": {
+              "solid": {
+                "color": "#ECE9E1"
+              }
+            },
+            "gridlineStyle": "solid"
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5E6B66"
+              }
+            },
+            "fontFamily": "Roboto",
+            "position": "TopLeft"
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#14302A"
+              }
+            },
+            "fontFamily": "Roboto",
+            "fontSize": 28
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#5E6B66"
+              }
+            },
+            "fontFamily": "Roboto",
+            "fontSize": 10
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#ECE9E1"
+              }
+            },
+            "rowPadding": 4
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#21443A"
+              }
+            },
+            "fontFamily": "Roboto Medium"
+          }
+        ],
+        "values": [
+          {
+            "fontFamily": "Roboto",
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#1E2A26"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#F8F6F1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#21443A"
+              }
+            },
+            "fontFamily": "Roboto Medium"
+          }
+        ],
+        "rowHeaders": [
+          {
+            "fontFamily": "Roboto",
+            "fontColor": {
+              "solid": {
+                "color": "#1E2A26"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontFamily": "Roboto"
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontFamily": "Roboto",
+            "fontColor": {
+              "solid": {
+                "color": "#14302A"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontFamily": "Roboto Medium",
+            "fontColor": {
+              "solid": {
+                "color": "#14302A"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

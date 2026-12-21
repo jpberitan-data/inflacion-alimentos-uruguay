@@ -12,19 +12,25 @@ La inflación de alimentos (4,97%) quedó al nivel de la general (5,04%), pero A
 
 Dentro de alimentos, la carne explica más de la mitad de la suba y la fruta la frena.
 
-## Capturas
+## Vista previa
 
-> Las capturas se agregan en la carpeta `capturas/` cuando el tablero esté guardado como .pbix.
+![Página Resumen](capturas/vista-previa-resumen.png)
 
-<!-- ![Resumen](capturas/1-resumen.png) -->
-<!-- ![Qué empuja la inflación](capturas/2-incidencias.png) -->
-<!-- ![Alimentos en detalle](capturas/3-alimentos.png) -->
+> Vista previa aproximada de la página Resumen, dibujada con los datos reales del tablero. No es una captura de Power BI; las capturas reales se suman al guardar el .pbix.
 
 ## Páginas
 
 1. **Resumen:** inflación interanual general y de alimentos, la brecha entre las dos y su evolución desde 2011.
 2. **Qué empuja la inflación:** cuántos puntos aporta cada división a la inflación general.
 3. **Alimentos en detalle:** aporte de cada clase (carne, hortalizas, frutas…) y los productos que más subieron y bajaron.
+
+## Diseño
+
+Los tableros comparten una misma identidad visual: franja superior verde con la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. Los colores de las series (verde, dorado y violeta) se eligieron para distinguirse también con daltonismo.
+
+- `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
+- `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página y ajusta títulos y subtítulos.
+- Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
 
 ## Fuente
 
@@ -89,9 +95,9 @@ Queda en blanco antes de octubre de 2023 a propósito: necesita 12 meses dentro 
 | `datos/` | Los 4 CSV limpios que lee el tablero |
 | `pbip/` | Proyecto de Power BI en formato PBIP (modelo TMDL + informe PBIR) |
 | `scripts/clean.py` | De los Excel del INE a los CSV, con los controles de validación |
-| `scripts/build_pbip.py` | Genera el proyecto `pbip` |
+| `scripts/build_pbip.py` | Genera el proyecto `pbip` (después se corre `aplicar_marca.py`) |
 | `docs/` | Modelo, todas las medidas DAX, valores para comprobar y diseño de cada página |
-| `tema/` | Tema de colores para Power BI |
+| `tema/` | Tema de Power BI (`TemaJPBeritan.json`) |
 | `GUIA-paso-a-paso.md` | Cómo abrirlo y actualizarlo |
 
 ## Cómo abrirlo
