@@ -26,10 +26,10 @@ Dentro de alimentos, la carne explica más de la mitad de la suba y la fruta la 
 
 ## Diseño
 
-Los tableros comparten una misma identidad visual: franja superior verde con la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. Los colores de las series (verde, dorado y violeta) se eligieron para distinguirse también con daltonismo.
+Los tableros comparten una misma identidad visual: franja superior verde con mi monograma y la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. La jerarquía es simple: el número manda, los títulos de cada panel van en gris y las tablas tienen encabezados livianos. Los colores de las series (verde, dorado y violeta) se eligieron para distinguirse también con daltonismo.
 
 - `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
-- `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página y ajusta títulos y subtítulos.
+- `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
 - Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
 
 ## Fuente

@@ -106,10 +106,10 @@
           {
             "show": true,
             "fontFamily": "Roboto Medium",
-            "fontSize": 12,
+            "fontSize": 11,
             "fontColor": {
               "solid": {
-                "color": "#14302A"
+                "color": "#5E6B66"
               }
             }
           }
@@ -204,12 +204,12 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#5E6B66"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#21443A"
+                "color": "#FFFFFF"
               }
             },
             "fontFamily": "Roboto Medium"
@@ -225,7 +225,7 @@
             },
             "backColorSecondary": {
               "solid": {
-                "color": "#F8F6F1"
+                "color": "#FFFFFF"
               }
             }
           }
@@ -238,12 +238,12 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#5E6B66"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#21443A"
+                "color": "#FFFFFF"
               }
             },
             "fontFamily": "Roboto Medium"

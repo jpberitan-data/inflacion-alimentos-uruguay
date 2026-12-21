@@ -15,6 +15,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPORT, FONTS, PIE = sys.argv[1], sys.argv[2], sys.argv[3]
 TEMA_DIR = sys.argv[4] if len(sys.argv) > 4 else None
+# Monograma JB dorado (tema/logo-jb-dorado.png); si no está, el fondo va sin logo
+LOGO = os.path.join(TEMA_DIR, 'logo-jb-dorado.png') if TEMA_DIR else None
+LOGO_X, LOGO_H, TXT_X = 22, 54, 66   # el título arranca a la derecha del logo
 S = 2                      # el fondo se dibuja al doble para que se vea nítido
 W, H, BAND = 1280, 720, 80
 
@@ -46,7 +49,7 @@ TEMA = {
       "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
       "border": [{"show": True, "color": {"solid": {"color": "#E3DED2"}}, "radius": 6, "width": 1}],
       "dropShadow": [{"show": False}],
-      "title": [{"show": True, "fontFamily": "Roboto Medium", "fontSize": 12, "fontColor": {"solid": {"color": "#14302A"}}}],
+      "title": [{"show": True, "fontFamily": "Roboto Medium", "fontSize": 11, "fontColor": {"solid": {"color": "#5E6B66"}}}],
       "padding": [{"top": 10, "bottom": 10, "left": 14, "right": 14}],
       "categoryAxis": [{"labelColor": {"solid": {"color": "#5E6B66"}}, "fontFamily": "Roboto", "gridlineShow": False}],
       "valueAxis": [{"labelColor": {"solid": {"color": "#5E6B66"}}, "fontFamily": "Roboto",
@@ -59,12 +62,12 @@ TEMA = {
     }},
     "tableEx": {"*": {
       "grid": [{"gridHorizontalColor": {"solid": {"color": "#ECE9E1"}}, "rowPadding": 4}],
-      "columnHeaders": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "backColor": {"solid": {"color": "#21443A"}}, "fontFamily": "Roboto Medium"}],
+      "columnHeaders": [{"fontColor": {"solid": {"color": "#5E6B66"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
       "values": [{"fontFamily": "Roboto", "fontColorPrimary": {"solid": {"color": "#1E2A26"}},
-                  "backColorSecondary": {"solid": {"color": "#F8F6F1"}}}]
+                  "backColorSecondary": {"solid": {"color": "#FFFFFF"}}}]
     }},
     "pivotTable": {"*": {
-      "columnHeaders": [{"fontColor": {"solid": {"color": "#FFFFFF"}}, "backColor": {"solid": {"color": "#21443A"}}, "fontFamily": "Roboto Medium"}],
+      "columnHeaders": [{"fontColor": {"solid": {"color": "#5E6B66"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
       "rowHeaders": [{"fontFamily": "Roboto", "fontColor": {"solid": {"color": "#1E2A26"}}}],
       "values": [{"fontFamily": "Roboto"}]
     }},
@@ -96,8 +99,13 @@ def fondo(cards):
     band = Image.linear_gradient('L').rotate(90, expand=True).resize((W * S, BAND * S))
     img.paste(Image.composite(Image.new('RGB', band.size, DARK_A), Image.new('RGB', band.size, DARK_B), band), (0, 0))
     d.rectangle((0, BAND * S - S, W * S, BAND * S), fill=GOLD + (200,))
-    tw = gold_text(img, 26 * S, 56 * S, 'JUAN PABLO BERITÁN', fnt(F_MED, 9.5), 3)
-    d.text((26 * S + tw + 10 * S, 56 * S), '·  ANALISTA DE DATOS', font=fnt(F_REG, 9.5), fill=OFF + (200,))
+    if LOGO and os.path.exists(LOGO):
+        lg = Image.open(LOGO).convert('RGBA'); lw = round(lg.width * LOGO_H * S / lg.height)
+        lg = lg.resize((lw, LOGO_H * S), Image.LANCZOS)
+        img.paste(lg, (LOGO_X * S, (BAND - LOGO_H) // 2 * S), lg)
+    tx = (TXT_X + 2) if LOGO and os.path.exists(LOGO) else 26
+    tw = gold_text(img, tx * S, 56 * S, 'JUAN PABLO BERITÁN', fnt(F_MED, 9.5), 3)
+    d.text((tx * S + tw + 10 * S, 56 * S), '·  ANALISTA DE DATOS', font=fnt(F_REG, 9.5), fill=OFF + (200,))
     for (x, y, w, h) in cards:   # acento dorado sobre cada tarjeta de indicador
         d.rounded_rectangle((x * S, (y - 4) * S, (x + w) * S, (y + 2) * S), radius=3 * S, fill=GOLD + (255,))
     f = fnt(F_REG, 8.5); tw = d.textlength(PIE, font=f)
@@ -124,9 +132,13 @@ for pj in sorted(glob.glob(os.path.join(defn, 'pages', '*', 'page.json'))):
                 "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#D7E2DC'"}}}}}}}]
             vis['visualContainerObjects'] = {k: [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]
                                              for k in ('background', 'border', 'dropShadow', 'title')}
+        elif t == 'card' and pos['height'] < 50:  # línea de variación: ya viene sin caja desde build_pbip.py
+            pass
         elif t == 'card':
             cards.append((pos['x'], pos['y'], pos['width'], pos['height']))
         elif t == 'textbox':
+            if pos['y'] < BAND and pos['x'] == 24 and LOGO and os.path.exists(LOGO):
+                pos['x'] = TXT_X; pos['width'] -= TXT_X - 24      # deja lugar al logo
             for para in vis['objects']['general'][0]['properties']['paragraphs']:
                 for run in para['textRuns']:
                     st = run.setdefault('textStyle', {}); st['fontFamily'] = 'Roboto'
