@@ -1,0 +1,12 @@
+# Power BI: archivos locales que no van al repositorio
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# Archivos originales descargados de la fuente (se bajan de nuevo para actualizar)
+*.xlsx
+*.xls

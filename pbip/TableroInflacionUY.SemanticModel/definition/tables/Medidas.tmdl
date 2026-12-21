@@ -1,0 +1,239 @@
+table Medidas
+	lineageTag: 557bd124-ebdc-4d95-9671-007b6b3f9273
+
+	/// Índice (base oct-2022 = 100) de la división en contexto, último mes del período filtrado.
+	measure 'Índice' =
+			VAR UltFecha = MAX ( IPC_Divisiones[Fecha] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Divisiones[CodDivision] ),
+			        CALCULATE ( SUM ( IPC_Divisiones[Indice] ), IPC_Divisiones[Fecha] = UltFecha )
+			    )
+		formatString: 0.00
+		displayFolder: Base
+		lineageTag: 8cb5b08d-8c63-471c-885d-e7c1559a429a
+
+	/// Variación contra el mes anterior.
+	measure 'Var mensual %' =
+			VAR Act = [Índice]
+			VAR Ant = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -1, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: 0.00%
+		displayFolder: Variaciones
+		lineageTag: b482ffcf-89c9-40a6-91db-16a39467adcc
+
+	/// Variación contra el mismo mes del año anterior (12 meses).
+	measure 'Var interanual %' =
+			VAR Act = [Índice]
+			VAR Ant = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: 0.00%
+		displayFolder: Variaciones
+		lineageTag: ff9b888e-7e8a-4a58-ba40-922ccc204bc3
+
+	/// Variación desde diciembre del año anterior.
+	measure 'Acumulado año %' =
+			VAR UltFecha = MAX ( IPC_Divisiones[Fecha] )
+			VAR DicAnterior = DATE ( YEAR ( UltFecha ) - 1, 12, 1 )
+			VAR Act = [Índice]
+			VAR Base = CALCULATE ( [Índice], REMOVEFILTERS ( Calendario ), IPC_Divisiones[Fecha] = DicAnterior )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ), DIVIDE ( Act, Base ) - 1 )
+		formatString: 0.00%
+		displayFolder: Variaciones
+		lineageTag: 450032d2-651a-4186-962c-d9178d3d1dec
+
+	/// Variación acumulada desde la base del IPC (octubre 2022).
+	measure 'Var desde oct-2022 %' =
+			VAR Act = [Índice]
+			VAR Base = CALCULATE ( [Índice], REMOVEFILTERS ( Calendario ), IPC_Divisiones[Fecha] = DATE ( 2022, 10, 1 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ), DIVIDE ( Act, Base ) - 1 )
+		formatString: 0.00%
+		displayFolder: Variaciones
+		lineageTag: 96dd941b-a413-448e-b885-f4b33ca9cc74
+
+	measure 'Var interanual General %' = CALCULATE ( [Var interanual %], Divisiones[CodDivision] = "00" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: 78023ab9-a799-4b91-921e-78b35e394e99
+
+	measure 'Var mensual General %' = CALCULATE ( [Var mensual %], Divisiones[CodDivision] = "00" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: 5df601b8-8caa-4de7-917f-6ff3e97e22d4
+
+	measure 'Acumulado año General %' = CALCULATE ( [Acumulado año %], Divisiones[CodDivision] = "00" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: 7ba31b19-b65f-4d0e-9f38-d8c3a0bfab93
+
+	measure 'Var desde oct-2022 General %' = CALCULATE ( [Var desde oct-2022 %], Divisiones[CodDivision] = "00" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: 42b93a1b-a32d-4d93-bdbd-0628a1b35c89
+
+	measure 'Var interanual Alimentos %' = CALCULATE ( [Var interanual %], Divisiones[CodDivision] = "01" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: 5af54b80-b599-4529-88d2-fbc772af5244
+
+	measure 'Var mensual Alimentos %' = CALCULATE ( [Var mensual %], Divisiones[CodDivision] = "01" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: eb9e3706-7ff5-498d-85ad-8c4c0c4cd63e
+
+	measure 'Acumulado año Alimentos %' = CALCULATE ( [Acumulado año %], Divisiones[CodDivision] = "01" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: c4b89037-9245-499e-8c4c-5ce2e6ebca52
+
+	measure 'Var desde oct-2022 Alimentos %' = CALCULATE ( [Var desde oct-2022 %], Divisiones[CodDivision] = "01" )
+		formatString: 0.00%
+		displayFolder: Alimentos vs general
+		lineageTag: dc95a5aa-3790-4c66-933c-710c82f7459c
+
+	/// Diferencia en puntos porcentuales entre la inflación interanual de alimentos y la general.
+	measure 'Brecha alimentos vs general (pp)' =
+			VAR A = [Var interanual Alimentos %]
+			VAR G = [Var interanual General %]
+			RETURN
+			    IF ( NOT ISBLANK ( A ) && NOT ISBLANK ( G ), ( A - G ) * 100 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Alimentos vs general
+		lineageTag: f03dd1b8-14fa-4bb3-9e92-a5c616a2d131
+
+	/// Puntos de la inflación interanual general que aporta cada división. Suma de divisiones = inflación general. Válida desde oct-2023 (necesita 12 meses dentro de la base 2022).
+	measure 'Incidencia interanual (pp)' =
+			VAR F = MAX ( IPC_Divisiones[Fecha] )
+			RETURN
+			    IF (
+			        F >= DATE ( 2023, 10, 1 ),
+			        SUMX (
+			            FILTER ( VALUES ( Divisiones[CodDivision] ), Divisiones[CodDivision] <> "00" ),
+			            VAR Pond = CALCULATE ( MAX ( Divisiones[Ponderacion] ) )
+			            VAR Act = CALCULATE ( [Índice] )
+			            VAR Ant = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ) )
+			            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), Divisiones[CodDivision] = "00" )
+			            RETURN
+			                DIVIDE ( Pond * ( Act - Ant ), GenAnt ) * 100
+			        )
+			    )
+		formatString: 0.00
+		displayFolder: Incidencias
+		lineageTag: 87cdd37f-04eb-44c2-abc4-295897148f41
+
+	measure 'Incidencia Alimentos (pp)' = CALCULATE ( [Incidencia interanual (pp)], Divisiones[CodDivision] = "01" )
+		formatString: 0.00
+		displayFolder: Incidencias
+		lineageTag: 5aa5ba13-e82e-4a97-b897-4545350c29d6
+
+	measure 'Peso de Alimentos en la inflación %' = DIVIDE ( [Incidencia Alimentos (pp)], CALCULATE ( [Incidencia interanual (pp)], REMOVEFILTERS ( Divisiones ) ) )
+		formatString: 0%
+		displayFolder: Incidencias
+		lineageTag: 4166d57b-2294-413b-acd4-254bc8bdc9a4
+
+	/// Color para resaltar Alimentos en las barras.
+	measure 'Color barra división' = IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) = "01", "#E66C37", "#118DFF" )
+		displayFolder: Formato
+		lineageTag: 51fcfe8d-c9c9-4081-a534-750d33f0ab7e
+
+	measure 'Índice ítem' =
+			VAR UltFecha = MAX ( IPC_Detalle[Fecha] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( ItemsIPC[CodItem] ),
+			        CALCULATE ( SUM ( IPC_Detalle[Indice] ), IPC_Detalle[Fecha] = UltFecha )
+			    )
+		formatString: 0.00
+		displayFolder: Detalle alimentos
+		lineageTag: 505d6e15-49e3-4c00-8cb1-4a515213ca5c
+
+	measure 'Var interanual ítem %' =
+			VAR Act = [Índice ítem]
+			VAR Ant = CALCULATE ( [Índice ítem], DATEADD ( Calendario[Date], -12, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Ant ), DIVIDE ( Act, Ant ) - 1 )
+		formatString: 0.00%
+		displayFolder: Detalle alimentos
+		lineageTag: fc235d47-fe73-4b2e-b210-29c61d938dc9
+
+	/// Puntos de la inflación interanual de Alimentos y bebidas no alcohólicas que aporta cada ítem. Usar siempre con un solo nivel (ver medidas por clase y por producto).
+	measure 'Incidencia en alimentos (pp)' =
+			VAR F = MAX ( IPC_Detalle[Fecha] )
+			VAR PondAlim = CALCULATE ( MAX ( ItemsIPC[Ponderacion] ), REMOVEFILTERS ( ItemsIPC ), ItemsIPC[CodItem] = "01" )
+			VAR AlimAnt = CALCULATE ( [Índice ítem], DATEADD ( Calendario[Date], -12, MONTH ), REMOVEFILTERS ( ItemsIPC ), ItemsIPC[CodItem] = "01" )
+			RETURN
+			    IF (
+			        F >= DATE ( 2023, 10, 1 ),
+			        SUMX (
+			            VALUES ( ItemsIPC[CodItem] ),
+			            VAR Pond = CALCULATE ( MAX ( ItemsIPC[Ponderacion] ) )
+			            VAR Act = CALCULATE ( [Índice ítem] )
+			            VAR Ant = CALCULATE ( [Índice ítem], DATEADD ( Calendario[Date], -12, MONTH ) )
+			            RETURN
+			                DIVIDE ( Pond * ( Act - Ant ), PondAlim * AlimAnt ) * 100
+			        )
+			    )
+		formatString: 0.00
+		displayFolder: Detalle alimentos
+		lineageTag: d6ef6e73-c992-46d7-856b-f6cfa8233f0f
+
+	/// Incidencia de las 15 clases de la división Alimentos y bebidas no alcohólicas. Suman la inflación interanual de alimentos.
+	measure 'Incidencia clase (pp)' =
+			CALCULATE (
+			    [Incidencia en alimentos (pp)],
+			    KEEPFILTERS ( ItemsIPC[Nivel] = "Clase" ),
+			    KEEPFILTERS ( ItemsIPC[EsAlimentos] = TRUE () )
+			)
+		formatString: 0.00
+		displayFolder: Detalle alimentos
+		lineageTag: af408218-1822-49d6-8a14-1f8701132efe
+
+	measure 'Incidencia producto (pp)' =
+			CALCULATE (
+			    [Incidencia en alimentos (pp)],
+			    KEEPFILTERS ( ItemsIPC[Nivel] = "Producto" ),
+			    KEEPFILTERS ( ItemsIPC[EsAlimentos] = TRUE () )
+			)
+		formatString: 0.00
+		displayFolder: Detalle alimentos
+		lineageTag: cb2f0655-3cd3-4f70-a2a7-4cda951ff1bc
+
+	measure 'Var interanual producto %' =
+			VAR Prod =
+			    CALCULATETABLE (
+			        VALUES ( ItemsIPC[CodItem] ),
+			        KEEPFILTERS ( ItemsIPC[Nivel] = "Producto" ),
+			        KEEPFILTERS ( ItemsIPC[EsAlimentos] = TRUE () )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( Prod ) = 1, CALCULATE ( [Var interanual ítem %], Prod ) )
+		formatString: 0.00%
+		displayFolder: Detalle alimentos
+		lineageTag: 11629dbd-55bf-4b07-851c-91eee7ea31c7
+
+	measure 'Último dato (texto)' =
+			VAR F = CALCULATE ( MAX ( IPC_Divisiones[Fecha] ), REMOVEFILTERS ( Calendario ) )
+			VAR NombreMes = SWITCH ( MONTH ( F ), 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio", 8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", 12, "diciembre" )
+			RETURN
+			    "IPC Uruguay, INE · último dato: " & NombreMes & " " & YEAR ( F )
+		displayFolder: Textos
+		lineageTag: ed688c12-ad37-4f7d-a2aa-206eb45e4052
+
+	column 'Columna'
+		dataType: int64
+		isHidden
+		lineageTag: 87ded376-87af-407b-b377-46f77bc79ee1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "x", 0 )
+

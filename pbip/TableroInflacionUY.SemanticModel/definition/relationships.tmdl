@@ -1,0 +1,16 @@
+relationship a3a74949-a68d-4f23-8c65-a4703eb1b8e2
+	fromColumn: IPC_Divisiones.Fecha
+	toColumn: Calendario.Date
+
+relationship bafbe26b-9937-4bdc-9f17-9f6c4c2fd7ce
+	fromColumn: IPC_Detalle.Fecha
+	toColumn: Calendario.Date
+
+relationship abad86cd-0cab-415c-b60d-33d7ff17bdde
+	fromColumn: IPC_Divisiones.CodDivision
+	toColumn: Divisiones.CodDivision
+
+relationship dc91e007-3595-40a4-9c47-fc8213ad0323
+	fromColumn: IPC_Detalle.CodItem
+	toColumn: ItemsIPC.CodItem
+

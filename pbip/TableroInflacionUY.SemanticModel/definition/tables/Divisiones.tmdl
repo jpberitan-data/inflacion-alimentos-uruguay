@@ -1,0 +1,64 @@
+table Divisiones
+	lineageTag: 4d504b1a-e6f8-4972-811b-158b00300677
+
+	column 'CodDivision'
+		dataType: string
+		lineageTag: 41c7e61f-44ba-4380-b7b3-a30a964f41c9
+		summarizeBy: none
+		sourceColumn: CodDivision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Division'
+		dataType: string
+		lineageTag: 813c6d64-10a0-4771-8d85-41317eac09ef
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DivisionCorta'
+		dataType: string
+		lineageTag: 422e759c-41eb-4e94-8a93-3a4d87663f9e
+		summarizeBy: none
+		sourceColumn: DivisionCorta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ponderacion'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 30beea88-723e-4f7f-8ae6-c88a0f81b895
+		summarizeBy: none
+		sourceColumn: Ponderacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden'
+		dataType: int64
+		lineageTag: 882e37a7-b7ac-457d-97e7-12f632d9de42
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EsAlimentos'
+		dataType: boolean
+		lineageTag: 3df4d39c-ae37-4e0e-b803-7b0228bb769a
+		summarizeBy: none
+		sourceColumn: EsAlimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Divisiones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_division.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"CodDivision", type text}, {"Division", type text}, {"DivisionCorta", type text}, {"Ponderacion", type number}, {"Orden", Int64.Type}, {"EsAlimentos", type logical}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

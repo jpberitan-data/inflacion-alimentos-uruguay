@@ -1,0 +1,15 @@
+CodDivision,Division,DivisionCorta,Ponderacion,Orden,EsAlimentos
+00,ÍNDICE GENERAL,Índice general,1.0,0,False
+01,ALIMENTOS Y BEBIDAS NO ALCOHÓLICAS,Alimentos y bebidas no alcohólicas,0.258495,1,True
+02,"BEBIDAS ALCOHÓLICAS, TABACO Y NARCÓTICOS",Bebidas alcohólicas y tabaco,0.036433,2,False
+03,ROPA Y CALZADO,Ropa y calzado,0.029053,3,False
+04,"VIVIENDA, AGUA, ELECTRICIDAD, GAS Y OTROS COMBUSTIBLES",Vivienda y servicios,0.129999,4,False
+05,"MOBILIARIO, ENSERES DOMÉSTICOS y DEMÁS ARTÍCULOS REGULARES DE LOS HOGARES",Muebles y hogar,0.054185,5,False
+06,SALUD,Salud,0.038537,6,False
+07,TRANSPORTE,Transporte,0.116693,7,False
+08,INFORMACIÓN Y COMUNICACIÓN,Información y comunicación,0.061832,8,False
+09,"RECREACIÓN, DEPORTE Y CULTURA",Recreación y cultura,0.056618,9,False
+10,SERVICIOS DE EDUCACIÓN,Educación,0.034638,10,False
+11,RESTAURANTES Y SERVICIOS DE ALOJAMIENTO,Restaurantes y alojamiento,0.083084,11,False
+12,SEGUROS Y SERVICIOS FINANCIEROS,Seguros y finanzas,0.056905,12,False
+13,"CUIDADO PERSONAL, PROTECCIÓN SOCIAL Y BIENES DIVERSOS",Cuidado personal y otros,0.043528,13,False

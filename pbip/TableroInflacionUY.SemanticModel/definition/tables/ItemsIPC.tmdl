@@ -1,0 +1,112 @@
+table ItemsIPC
+	lineageTag: 4c93a77e-d63f-4bf9-a15c-f68186379036
+
+	column 'CodItem'
+		dataType: string
+		lineageTag: 5736a1a9-60c2-472f-8516-93ba97999847
+		summarizeBy: none
+		sourceColumn: CodItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel'
+		dataType: string
+		lineageTag: e2623807-9763-4703-8100-a1d53247848d
+		summarizeBy: none
+		sourceColumn: Nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NivelNum'
+		dataType: int64
+		lineageTag: 1a0a66bd-08b9-4e06-91ab-204cc8586b28
+		summarizeBy: none
+		sourceColumn: NivelNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descripcion'
+		dataType: string
+		lineageTag: 87bf5048-50db-4f7e-84d5-4f44bd36a95c
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ponderacion'
+		dataType: double
+		formatString: 0.000000
+		lineageTag: bad8a654-9554-4465-9485-ec682769b730
+		summarizeBy: none
+		sourceColumn: Ponderacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodDivision'
+		dataType: string
+		lineageTag: 4a100c9b-fc9f-4e4f-8fa0-ab92ed105cec
+		summarizeBy: none
+		sourceColumn: CodDivision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodGrupo'
+		dataType: string
+		lineageTag: c014f8a6-6c51-43f9-85e0-8a9057cd8c74
+		summarizeBy: none
+		sourceColumn: CodGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodClase'
+		dataType: string
+		lineageTag: 5dd599d6-ac5f-4703-a5d5-f734d55237cf
+		summarizeBy: none
+		sourceColumn: CodClase
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodSubclase'
+		dataType: string
+		lineageTag: e424a44f-07a5-4e0b-8e5b-2870d5a34305
+		summarizeBy: none
+		sourceColumn: CodSubclase
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodProducto'
+		dataType: string
+		lineageTag: dc81ec1e-e367-4408-bfba-d1cf432cd3f9
+		summarizeBy: none
+		sourceColumn: CodProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre'
+		dataType: string
+		lineageTag: 9fc5261b-bdde-4fd5-83b5-88acf0aadda3
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EsAlimentos'
+		dataType: boolean
+		lineageTag: bd7e3c22-800e-4443-8977-83d6d6f93145
+		summarizeBy: none
+		sourceColumn: EsAlimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemsIPC = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_item_ipc.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"CodItem", type text}, {"Nivel", type text}, {"NivelNum", Int64.Type}, {"Descripcion", type text}, {"Ponderacion", type number}, {"CodDivision", type text}, {"CodGrupo", type text}, {"CodClase", type text}, {"CodSubclase", type text}, {"CodProducto", type text}, {"Nombre", type text}, {"EsAlimentos", type logical}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

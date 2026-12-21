@@ -1,0 +1,43 @@
+table IPC_Divisiones
+	lineageTag: 965cecc5-2091-487d-9d0a-0330ed90452a
+
+	column 'Fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 4db17fc8-a2bf-4a94-b0c0-97b7eeab519a
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodDivision'
+		dataType: string
+		isHidden
+		lineageTag: 4f262118-3057-40da-a40f-45ce45af091d
+		summarizeBy: none
+		sourceColumn: CodDivision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indice'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 00c860c1-15cc-4d7a-a5e6-a80b44257d4e
+		summarizeBy: none
+		sourceColumn: Indice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition IPC_Divisiones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "ipc_divisiones_2010.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha", type date}, {"CodDivision", type text}, {"Indice", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

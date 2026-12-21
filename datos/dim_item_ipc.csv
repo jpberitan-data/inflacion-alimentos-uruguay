@@ -1,0 +1,669 @@
+CodItem,Nivel,NivelNum,Descripcion,Ponderacion,CodDivision,CodGrupo,CodClase,CodSubclase,CodProducto,Nombre,EsAlimentos
+00,General,0,GENERAL,1.0,00,,,,,Índice general,False
+01,División,1,ALIMENTOS Y BEBIDAS NO ALCOHÓLICAS,0.258495,01,,,,,Alimentos y bebidas no alcohólicas,True
+011,Grupo,2,Alimentos,0.22701,01,011,,,,Alimentos,True
+0111,Clase,3,Cereales y productos a base de cereales,0.049449,01,011,0111,,,Cereales,True
+01111,Subclase,4,Cereales,0.0025,01,011,0111,01111,,Cereales,True
+01111201,Producto,5,Arroz,0.0025,01,011,0111,01111,01111201,Arroz,True
+01112,Subclase,4,Harinas,0.00212,01,011,0111,01112,,Harinas,True
+01112101,Producto,5,Harina de trigo,0.001679,01,011,0111,01112,01112101,Harina de trigo,True
+01112601,Producto,5,Harina de maíz,0.000441,01,011,0111,01112,01112601,Harina de maíz,True
+01113,Subclase,4,Panes y productos de panadería,0.034502,01,011,0111,01113,,Panes y productos de panadería,True
+01113101,Producto,5,Pan Flauta,0.00745,01,011,0111,01113,01113101,Pan Flauta,True
+01113102,Producto,5,Pan Catalán,0.000587,01,011,0111,01113,01113102,Pan Catalán,True
+01113103,Producto,5,Pan Porteño,0.002284,01,011,0111,01113,01113103,Pan Porteño,True
+01113104,Producto,5,Galleta de campaña,0.003201,01,011,0111,01113,01113104,Galleta de campaña,True
+01113105,Producto,5,Pan blanco envasado en rebanadas,0.001561,01,011,0111,01113,01113105,Pan blanco envasado en rebanadas,True
+01113106,Producto,5,Pan integral envasado en rebanadas,0.00032,01,011,0111,01113,01113106,Pan integral envasado en rebanadas,True
+01113107,Producto,5,Panes blandos envasados,0.000539,01,011,0111,01113,01113107,Panes blandos envasados,True
+01113108,Producto,5,Bizcochos,0.005089,01,011,0111,01113,01113108,Bizcochos,True
+01113109,Producto,5,Galletas saladas,0.001581,01,011,0111,01113,01113109,Galletas saladas,True
+01113110,Producto,5,Galletas malteadas,0.001593,01,011,0111,01113,01113110,Galletas malteadas,True
+01113111,Producto,5,Galletas integrales,0.000873,01,011,0111,01113,01113111,Galletas integrales,True
+01113901,Producto,5,Masitas,0.000778,01,011,0111,01113,01113901,Masitas,True
+01113902,Producto,5,Torta dulce entera,0.001311,01,011,0111,01113,01113902,Torta dulce entera,True
+01113903,Producto,5,Sandwiches por ciento,0.000646,01,011,0111,01113,01113903,Sandwiches por ciento,True
+01113904,Producto,5,Galletitas dulces,0.003194,01,011,0111,01113,01113904,Galletitas dulces,True
+01113905,Producto,5,Alfajores,0.001729,01,011,0111,01113,01113905,Alfajores,True
+01113906,Producto,5,Pan rallado,0.000853,01,011,0111,01113,01113906,Pan rallado,True
+01113907,Producto,5,Budines,0.000913,01,011,0111,01113,01113907,Budines,True
+01114,Subclase,4,Cereales para el desayuno,0.001312,01,011,0111,01114,,Cereales para el desayuno,True
+01114001,Producto,5,Cereales,0.001312,01,011,0111,01114,01114001,Cereales,True
+01115,Subclase,4,Fideos y pastas,0.00767,01,011,0111,01115,,Fideos y pastas,True
+01115001,Producto,5,Fideos secos,0.003966,01,011,0111,01115,01115001,Fideos secos,True
+01115002,Producto,5,Pastas frescas sin relleno,0.000955,01,011,0111,01115,01115002,Pastas frescas sin relleno,True
+01115003,Producto,5,Pastas frescas con relleno,0.002749,01,011,0111,01115,01115003,Pastas frescas con relleno,True
+01119,Subclase,4,Otros cereales y harinas,0.001345,01,011,0111,01119,,Otros cereales y harinas,True
+01119001,Producto,5,Tapas de empanadas,0.001345,01,011,0111,01119,01119001,Tapas de empanadas,True
+0112,Clase,3,Carne y otros productos derivados,0.080159,01,011,0112,,,Carne y derivados,True
+01122,Subclase,4,"Carne fresca, refrigerada o congelada",0.054984,01,011,0112,01122,,"Carne fresca, refrigerada o congelada",True
+01122101,Producto,5,Nalga,0.005198,01,011,0112,01122,01122101,Nalga,True
+01122102,Producto,5,Vacío,0.001621,01,011,0112,01122,01122102,Vacío,True
+01122103,Producto,5,Bola de lomo,0.001627,01,011,0112,01122,01122103,Bola de lomo,True
+01122104,Producto,5,Cuadril,0.002544,01,011,0112,01122,01122104,Cuadril,True
+01122105,Producto,5,Carne picada,0.012621,01,011,0112,01122,01122105,Carne picada,True
+01122106,Producto,5,Asado de tira,0.00787,01,011,0112,01122,01122106,Asado de tira,True
+01122107,Producto,5,Aguja,0.002139,01,011,0112,01122,01122107,Aguja,True
+01122108,Producto,5,Falda,0.001081,01,011,0112,01122,01122108,Falda,True
+01122109,Producto,5,Paleta,0.001255,01,011,0112,01122,01122109,Paleta,True
+01122110,Producto,5,Costillas,0.001553,01,011,0112,01122,01122110,Costillas,True
+01122111,Producto,5,Peceto,0.00088,01,011,0112,01122,01122111,Peceto,True
+01122112,Producto,5,Lomo,0.000302,01,011,0112,01122,01122112,Lomo,True
+01122113,Producto,5,Osobuco,0.000371,01,011,0112,01122,01122113,Osobuco,True
+01122201,Producto,5,Costillas de cerdo,0.000867,01,011,0112,01122,01122201,Costillas de cerdo,True
+01122202,Producto,5,Carré y pulpa de cerdo,0.002088,01,011,0112,01122,01122202,Carré y pulpa de cerdo,True
+01122301,Producto,5,Carne ovina,0.001998,01,011,0112,01122,01122301,Carne ovina,True
+01122401,Producto,5,Pollo entero,0.004505,01,011,0112,01122,01122401,Pollo entero,True
+01122402,Producto,5,"Pollo, cortes con hueso",0.0033,01,011,0112,01122,01122402,"Pollo, cortes con hueso",True
+01122403,Producto,5,"Pollo, cortes sin hueso",0.003164,01,011,0112,01122,01122403,"Pollo, cortes sin hueso",True
+01123,Subclase,4,Fiambres,0.008608,01,011,0112,01123,,Fiambres,True
+01123201,Producto,5,Jamón,0.004415,01,011,0112,01123,01123201,Jamón,True
+01123202,Producto,5,Paleta,0.000517,01,011,0112,01123,01123202,Paleta,True
+01123203,Producto,5,Bondiola,0.001179,01,011,0112,01123,01123203,Bondiola,True
+01123204,Producto,5,Mortadela,0.000692,01,011,0112,01123,01123204,Mortadela,True
+01123205,Producto,5,Panceta,0.00074,01,011,0112,01123,01123205,Panceta,True
+01123206,Producto,5,Salame,0.001065,01,011,0112,01123,01123206,Salame,True
+01124,Subclase,4,Menudencias y achuras de vaca,0.000694,01,011,0112,01124,,Menudencias y achuras de vaca,True
+01124001,Producto,5,"Menudencias, achuras de vaca",0.000694,01,011,0112,01124,01124001,"Menudencias, achuras de vaca",True
+01125,Subclase,4,Embutidos y otras preparaciones de carne,0.015873,01,011,0112,01125,,Embutidos y otras preparaciones de carne,True
+01125101,Producto,5,Frankfurters,0.002821,01,011,0112,01125,01125101,Frankfurters,True
+01125102,Producto,5,Chorizos,0.004348,01,011,0112,01125,01125102,Chorizos,True
+01125901,Producto,5,"Milanesa de carne, preparada para cocinar",0.003684,01,011,0112,01125,01125901,"Milanesa de carne, preparada para cocinar",True
+01125902,Producto,5,Hamburguesa de carne preparada para cocinar,0.002016,01,011,0112,01125,01125902,Hamburguesa de carne preparada para cocinar,True
+01125903,Producto,5,"Milanesa de pollo, preparada para cocinar",0.003004,01,011,0112,01125,01125903,"Milanesa de pollo, preparada para cocinar",True
+0113,Clase,3,Pescados y otros mariscos,0.004271,01,011,0113,,,Pescados y mariscos,True
+01131,Subclase,4,"Pescado fresco, refrigerado o congelado",0.002959,01,011,0113,01131,,"Pescado fresco, refrigerado o congelado",True
+01131401,Producto,5,Pescado fresco no fileteado,0.000528,01,011,0113,01131,01131401,Pescado fresco no fileteado,True
+01131402,Producto,5,Bifes de pescado,0.001834,01,011,0113,01131,01131402,Bifes de pescado,True
+01131403,Producto,5,Pescado congelado,0.000597,01,011,0113,01131,01131403,Pescado congelado,True
+01133,Subclase,4,Preparaciones de pescado,0.001312,01,011,0113,01133,,Preparaciones de pescado,True
+01133101,Producto,5,Pescado enlatado,0.001312,01,011,0113,01133,01133101,Pescado enlatado,True
+0114,Clase,3,"Leche, otros productos lácteos y huevos",0.032577,01,011,0114,,,Lácteos y huevos,True
+01141,Subclase,4,Leche entera,0.008149,01,011,0114,01141,,Leche entera,True
+01141101,Producto,5,"Leche común entera, envasada",0.0073,01,011,0114,01141,01141101,"Leche común entera, envasada",True
+01141102,Producto,5,Leche entera larga vida en caja,0.000849,01,011,0114,01141,01141102,Leche entera larga vida en caja,True
+01142,Subclase,4,Leche descremada,0.002188,01,011,0114,01142,,Leche descremada,True
+01142001,Producto,5,Leche descremada envasada,0.002188,01,011,0114,01142,01142001,Leche descremada envasada,True
+01145,Subclase,4,Queso,0.011427,01,011,0114,01145,,Queso,True
+01145001,Producto,5,Quesos untables,0.001537,01,011,0114,01145,01145001,Quesos untables,True
+01145002,Producto,5,Queso rallado,0.001967,01,011,0114,01145,01145002,Queso rallado,True
+01145003,Producto,5,Queso muzzarella,0.002871,01,011,0114,01145,01145003,Queso muzzarella,True
+01145004,Producto,5,Queso de sandwich,0.001389,01,011,0114,01145,01145004,Queso de sandwich,True
+01145005,Producto,5,Queso colonia,0.001803,01,011,0114,01145,01145005,Queso colonia,True
+01145006,Producto,5,Queso magro,0.001017,01,011,0114,01145,01145006,Queso magro,True
+01145007,Producto,5,Queso duro o semiduro,0.000843,01,011,0114,01145,01145007,Queso duro o semiduro,True
+01146,Subclase,4,Yogur y productos similares,0.00373,01,011,0114,01146,,Yogur y productos similares,True
+01146001,Producto,5,Yogurt común,0.002806,01,011,0114,01146,01146001,Yogurt común,True
+01146002,Producto,5,Yogurt dietético,0.000924,01,011,0114,01146,01146002,Yogurt dietético,True
+01147,Subclase,4,Postres y bebidas a base de leche,0.002822,01,011,0114,01147,,Postres y bebidas a base de leche,True
+01147001,Producto,5,Otras leches,0.001819,01,011,0114,01147,01147001,Otras leches,True
+01147002,Producto,5,Postres y flanes preparados con leche,0.001003,01,011,0114,01147,01147002,Postres y flanes preparados con leche,True
+01148,Subclase,4,Huevos,0.004261,01,011,0114,01148,,Huevos,True
+01148101,Producto,5,Huevos de gallina,0.004261,01,011,0114,01148,01148101,Huevos de gallina,True
+0115,Clase,3,Aceites y grasas,0.005976,01,011,0115,,,Aceites y grasas,True
+01151,Subclase,4,Aceites vegetales,0.004212,01,011,0115,01151,,Aceites vegetales,True
+01151101,Producto,5,Aceite de girasol,0.002132,01,011,0115,01151,01151101,Aceite de girasol,True
+01151301,Producto,5,Aceite de oliva,0.000898,01,011,0115,01151,01151301,Aceite de oliva,True
+01151401,Producto,5,Aceite de soja,0.001182,01,011,0115,01151,01151401,Aceite de soja,True
+01152,Subclase,4,Manteca y otras grasas,0.001764,01,011,0115,01152,,Manteca y otras grasas,True
+01152101,Producto,5,Manteca,0.001764,01,011,0115,01152,01152101,Manteca,True
+0116,Clase,3,Frutas y frutos secos,0.012415,01,011,0116,,,Frutas,True
+01161,Subclase,4,"Frutas tropicales, frescas",0.003367,01,011,0116,01161,,"Frutas tropicales, frescas",True
+01161201,Producto,5,Bananas,0.003367,01,011,0116,01161,01161201,Bananas,True
+01162,Subclase,4,"Frutas cítricas, frescas",0.00272,01,011,0116,01162,,"Frutas cítricas, frescas",True
+01162201,Producto,5,Limones,0.000381,01,011,0116,01162,01162201,Limones,True
+01162301,Producto,5,Naranjas,0.001365,01,011,0116,01162,01162301,Naranjas,True
+01162401,Producto,5,Mandarinas,0.000974,01,011,0116,01162,01162401,Mandarinas,True
+01163,Subclase,4,"Frutas con carozo o semillas, frescas",0.004702,01,011,0116,01163,,"Frutas con carozo o semillas, frescas",True
+01163101,Producto,5,Manzanas,0.003208,01,011,0116,01163,01163101,Manzanas,True
+01163201,Producto,5,Peras,0.000771,01,011,0116,01163,01163201,Peras,True
+01163501,Producto,5,Duraznos,0.000723,01,011,0116,01163,01163501,Duraznos,True
+01164,Subclase,4,"Frutillas, frescas",0.000417,01,011,0116,01164,,"Frutillas, frescas",True
+01164501,Producto,5,"Frutillas, frescas",0.000417,01,011,0116,01164,01164501,"Frutillas, frescas",True
+01168,Subclase,4,"Frutos secos, con cáscara o sin cáscara",0.000727,01,011,0116,01168,,"Frutos secos, con cáscara o sin cáscara",True
+01168901,Producto,5,Frutos secos,0.000727,01,011,0116,01168,01168901,Frutos secos,True
+01169,Subclase,4,Frutas y frutos secos molidos y otras preparaciones,0.000482,01,011,0116,01169,,Frutas y frutos secos molidos y otras preparaciones,True
+01169201,Producto,5,Frutas envasadas en almíbar,0.000482,01,011,0116,01169,01169201,Frutas envasadas en almíbar,True
+0117,Clase,3,"Hortalizas, tubérculos y legumbres",0.02348,01,011,0117,,,Hortalizas y legumbres,True
+01171,Subclase,4,"Hortalizas de hoja o de tallo, frescas o refrigeradas",0.002272,01,011,0117,01171,,"Hortalizas de hoja o de tallo, frescas o refrigeradas",True
+01171401,Producto,5,Lechuga,0.001462,01,011,0117,01171,01171401,Lechuga,True
+01171501,Producto,5,"Espinacas, frescas o refrigeradas",0.000343,01,011,0117,01171,01171501,"Espinacas, frescas o refrigeradas",True
+01171502,Producto,5,Acelgas,0.000467,01,011,0117,01171,01171502,Acelgas,True
+01172,Subclase,4,Hortalizas de fruta,0.006151,01,011,0117,01172,,Hortalizas de fruta,True
+01172101,Producto,5,Morrones,0.001497,01,011,0117,01172,01172101,Morrones,True
+01172301,Producto,5,Berenjenas,0.000115,01,011,0117,01172,01172301,Berenjenas,True
+01172401,Producto,5,Tomates,0.002896,01,011,0117,01172,01172401,Tomates,True
+01172501,Producto,5,Zapallitos y zucchini,0.000587,01,011,0117,01172,01172501,Zapallitos y zucchini,True
+01172502,Producto,5,"Zapallo criollo, calabaza y kabutiá",0.001056,01,011,0117,01172,01172502,"Zapallo criollo, calabaza y kabutiá",True
+01174,Subclase,4,"Otros vegetales, frescos o refrigerados",0.004326,01,011,0117,01174,,"Otros vegetales, frescos o refrigerados",True
+01174101,Producto,5,Zanahorias,0.001223,01,011,0117,01174,01174101,Zanahorias,True
+01174201,Producto,5,"Ajo, fresco o refrigerado",0.000358,01,011,0117,01174,01174201,"Ajo, fresco o refrigerado",True
+01174301,Producto,5,"Cebollas, cebollines, cebolla de verdeo",0.001982,01,011,0117,01174,01174301,"Cebollas, cebollines, cebolla de verdeo",True
+01174401,Producto,5,Puerros,0.000221,01,011,0117,01174,01174401,Puerros,True
+01174801,Producto,5,Choclos,0.000424,01,011,0117,01174,01174801,Choclos,True
+01174901,Producto,5,Remolachas,0.000118,01,011,0117,01174,01174901,Remolachas,True
+01175,Subclase,4,Tubérculos,0.005171,01,011,0117,01175,,Tubérculos,True
+01175101,Producto,5,"Papa, papines",0.004302,01,011,0117,01175,01175101,"Papa, papines",True
+01175201,Producto,5,Boniatos,0.000869,01,011,0117,01175,01175201,Boniatos,True
+01176,Subclase,4,Legumbres,0.000525,01,011,0117,01176,,Legumbres,True
+01176401,Producto,5,"Lentejas, lentejones",0.000525,01,011,0117,01176,01176401,"Lentejas, lentejones",True
+01179,Subclase,4,"Productos a base de hortalizas, tubérculos o legumbres, conservados, procesados o congelados",0.005035,01,011,0117,01179,,"Productos a base de hortalizas, tubérculos o legumbres, conservados, procesados o congelados",True
+01179201,Producto,5,Arvejas enlatadas,0.000904,01,011,0117,01179,01179201,Arvejas enlatadas,True
+01179301,Producto,5,Aceitunas en conserva,0.000618,01,011,0117,01179,01179301,Aceitunas en conserva,True
+01179401,Producto,5,Papas preparadas congeladas,0.000984,01,011,0117,01179,01179401,Papas preparadas congeladas,True
+01179901,Producto,5,Puré de papas instantáneo deshidratado,0.000577,01,011,0117,01179,01179901,Puré de papas instantáneo deshidratado,True
+01179902,Producto,5,Papas fritas con o sin sal para copetín,0.001952,01,011,0117,01179,01179902,Papas fritas con o sin sal para copetín,True
+0118,Clase,3,"Azúcar, productos conservados a base de azúcar y postres",0.010712,01,011,0118,,,Azúcar y postres,True
+01181,Subclase,4,Azúcar de caña y de remolacha,0.001504,01,011,0118,01181,,Azúcar de caña y de remolacha,True
+01181101,Producto,5,Azúcar blanco refinada,0.001504,01,011,0118,01181,01181101,Azúcar blanco refinada,True
+01182,Subclase,4,Otros azúcares y sucedáneos del azúcar,0.000552,01,011,0118,01182,,Otros azúcares y sucedáneos del azúcar,True
+01182001,Producto,5,Edulcorantes naturales,0.000552,01,011,0118,01182,01182001,Edulcorantes naturales,True
+01183,Subclase,4,"Mermeladas, jaleas de frutas, purés y pastas de frutas, miel",0.002722,01,011,0118,01183,,"Mermeladas, jaleas de frutas, purés y pastas de frutas, miel",True
+01183201,Producto,5,Dulce de leche,0.001029,01,011,0118,01183,01183201,Dulce de leche,True
+01183901,Producto,5,Mermeladas y jaleas,0.000847,01,011,0118,01183,01183901,Mermeladas y jaleas,True
+01183902,Producto,5,Dulces de corte,0.000846,01,011,0118,01183,01183902,Dulces de corte,True
+01185,Subclase,4,"Chocolate, cocoa y productos alimenticios a base de cocoa",0.001598,01,011,0118,01185,,"Chocolate, cocoa y productos alimenticios a base de cocoa",True
+01185101,Producto,5,"Chocolates, bombones, chocolatines",0.001124,01,011,0118,01185,01185101,"Chocolates, bombones, chocolatines",True
+01185301,Producto,5,Cocoa en polvo,0.000474,01,011,0118,01185,01185301,Cocoa en polvo,True
+01186,Subclase,4,"Hielo, helado y sorbete",0.003422,01,011,0118,01186,,"Hielo, helado y sorbete",True
+01186001,Producto,5,Helados,0.003422,01,011,0118,01186,01186001,Helados,True
+01189,Subclase,4,Otros dulces y postres,0.000914,01,011,0118,01189,,Otros dulces y postres,True
+01189901,Producto,5,"Caramelos, chicles, chupetines",0.000914,01,011,0118,01189,01189901,"Caramelos, chicles, chupetines",True
+0119,Clase,3,Alimentos preparados y otros productos alimenticios,0.007971,01,011,0119,,,Alimentos preparados,True
+01191,Subclase,4,Comida preparada,0.000933,01,011,0119,01191,,Comida preparada,True
+01191401,Producto,5,"Pizzas, muzarella congeladas",0.000933,01,011,0119,01191,01191401,"Pizzas, muzarella congeladas",True
+01193,Subclase,4,"Sal, condimentos y salsas",0.005308,01,011,0119,01193,,"Sal, condimentos y salsas",True
+01193101,Producto,5,Sal,0.000463,01,011,0119,01193,01193101,Sal,True
+01193901,Producto,5,Condimentos,0.00078,01,011,0119,01193,01193901,Condimentos,True
+01193902,Producto,5,Pulpa de tomate,0.002295,01,011,0119,01193,01193902,Pulpa de tomate,True
+01193903,Producto,5,"Mayonesa, salsa golf, mostaza, kétchup, salsa de soja",0.00177,01,011,0119,01193,01193903,"Mayonesa, salsa golf, mostaza, kétchup, salsa de soja",True
+01199,Subclase,4,Otros productos alimenticios n.c.p.,0.00173,01,011,0119,01199,,Otros productos alimenticios n.c.p.,True
+01199001,Producto,5,Caldos en cubos y sopas concentradas,0.000599,01,011,0119,01199,01199001,Caldos en cubos y sopas concentradas,True
+01199002,Producto,5,Polvo de hornear,0.000506,01,011,0119,01199,01199002,Polvo de hornear,True
+01199003,Producto,5,Postres en polvo,0.000625,01,011,0119,01199,01199003,Postres en polvo,True
+012,Grupo,2,Bebidas no alcohólicas,0.031485,01,012,,,,Bebidas no alcohólicas,True
+0121,Clase,3,Jugos de frutas y verduras,0.002262,01,012,0121,,,Jugos,True
+01210,Subclase,4,Jugos de frutas y verduras,0.002262,01,012,0121,01210,,Jugos de frutas y verduras,True
+01210001,Producto,5,Jugos de fruta naturales líquidos,0.001278,01,012,0121,01210,01210001,Jugos de fruta naturales líquidos,True
+01210002,Producto,5,Jugo de fruta concentrados en polvo,0.000984,01,012,0121,01210,01210002,Jugo de fruta concentrados en polvo,True
+0122,Clase,3,Café y sucedáneos del café,0.00177,01,012,0122,,,Café,True
+01220,Subclase,4,Café y sucedáneos del café,0.00177,01,012,0122,01220,,Café y sucedáneos del café,True
+01220101,Producto,5,Café soluble instantáneo,0.00155,01,012,0122,01220,01220101,Café soluble instantáneo,True
+01220102,Producto,5,Café de filtro,0.00022,01,012,0122,01220,01220102,Café de filtro,True
+0123,Clase,3,"Té, yerba mate y otros productos vegetales para infusión",0.006386,01,012,0123,,,Té y yerba,True
+01230,Subclase,4,"Té, yerba mate y otros productos vegetales para infusión",0.006386,01,012,0123,01230,,"Té, yerba mate y otros productos vegetales para infusión",True
+01230201,Producto,5,Té en saquitos,0.000567,01,012,0123,01230,01230201,Té en saquitos,True
+01230501,Producto,5,Yerba mate,0.005819,01,012,0123,01230,01230501,Yerba mate,True
+0125,Clase,3,Agua,0.007714,01,012,0125,,,Agua,True
+01250,Subclase,4,Agua,0.007714,01,012,0125,01250,,Agua,True
+01250001,Producto,5,Agua,0.007714,01,012,0125,01250,01250001,Agua,True
+0126,Clase,3,Refrescos,0.012505,01,012,0126,,,Refrescos,True
+01260,Subclase,4,Refrescos,0.012505,01,012,0126,01260,,Refrescos,True
+01260001,Producto,5,Refrescos,0.010663,01,012,0126,01260,01260001,Refrescos,True
+01260002,Producto,5,Refrescos diet,0.001842,01,012,0126,01260,01260002,Refrescos diet,True
+0129,Clase,3,Otras bebidas sin alcohol,0.000848,01,012,0129,,,Otras bebidas sin alcohol,True
+01290,Subclase,4,Otras bebidas sin alcohol,0.000848,01,012,0129,01290,,Otras bebidas sin alcohol,True
+01290001,Producto,5,"Jugos artificiales, isotónicos o energizantes",0.000848,01,012,0129,01290,01290001,"Jugos artificiales, isotónicos o energizantes",True
+02,División,1,"BEBIDAS ALCOHÓLICAS, TABACO Y NARCÓTICOS",0.036433,02,,,,,Bebidas alcohólicas y tabaco,False
+021,Grupo,2,Bebidas alcohólicas,0.019292,02,021,,,,Bebidas alcohólicas,False
+0211,Clase,3,Destilados y licores,0.00318,02,021,0211,,,Destilados y licores,False
+02110,Subclase,4,Destilados y licores,0.00318,02,021,0211,02110,,Destilados y licores,False
+02110001,Producto,5,Whisky,0.00318,02,021,0211,02110,02110001,Whisky,False
+0212,Clase,3,Vino,0.007701,02,021,0212,,,Vino,False
+02121,Subclase,4,Vino de uvas,0.007701,02,021,0212,02121,,Vino de uvas,False
+02121001,Producto,5,Vino,0.007701,02,021,0212,02121,02121001,Vino,False
+0213,Clase,3,Cerveza,0.008411,02,021,0213,,,Cerveza,False
+02130,Subclase,4,Cerveza,0.008411,02,021,0213,02130,,Cerveza,False
+02130001,Producto,5,Cerveza,0.008411,02,021,0213,02130,02130001,Cerveza,False
+023,Grupo,2,Tabaco,0.017141,02,023,,,,Tabaco,False
+0230,Clase,3,Tabaco,0.017141,02,023,0230,,,Tabaco,False
+02301,Subclase,4,Cigarrillos,0.015264,02,023,0230,02301,,Cigarrillos,False
+02301001,Producto,5,Cigarrillos con filtro,0.015264,02,023,0230,02301,02301001,Cigarrillos con filtro,False
+02309,Subclase,4,Otros productos de tabaco,0.001877,02,023,0230,02309,,Otros productos de tabaco,False
+02309001,Producto,5,Tabaco para pipa y para armar,0.001596,02,023,0230,02309,02309001,Tabaco para pipa y para armar,False
+02309002,Producto,5,Papel para cigarrillos,0.000281,02,023,0230,02309,02309002,Papel para cigarrillos,False
+03,División,1,ROPA Y CALZADO,0.029053,03,,,,,Ropa y calzado,False
+031,Grupo,2,Ropa,0.017934,03,031,,,,Ropa,False
+0312,Clase,3,Prendas de vestir,0.016564,03,031,0312,,,Prendas de vestir,False
+03121,Subclase,4,Prendas para hombres,0.005825,03,031,0312,03121,,Prendas para hombres,False
+03121001,Producto,5,"Ropa interior, hombres",0.00087,03,031,0312,03121,03121001,"Ropa interior, hombres",False
+03121002,Producto,5,"Pantalones no jeans, hombres",0.000652,03,031,0312,03121,03121002,"Pantalones no jeans, hombres",False
+03121003,Producto,5,"Jeans, hombres",0.000946,03,031,0312,03121,03121003,"Jeans, hombres",False
+03121004,Producto,5,"Camperas, hombres",0.000663,03,031,0312,03121,03121004,"Camperas, hombres",False
+03121005,Producto,5,"Buzo, remera, hombres",0.000883,03,031,0312,03121,03121005,"Buzo, remera, hombres",False
+03121006,Producto,5,"Camisa, hombres",0.00086,03,031,0312,03121,03121006,"Camisa, hombres",False
+03121007,Producto,5,"Bermudas, shorts, hombres",0.000468,03,031,0312,03121,03121007,"Bermudas, shorts, hombres",False
+03121008,Producto,5,"Ropa deportiva, hombres",0.000483,03,031,0312,03121,03121008,"Ropa deportiva, hombres",False
+03122,Subclase,4,Prendas para mujeres,0.006751,03,031,0312,03122,,Prendas para mujeres,False
+03122001,Producto,5,"Ropa interior, mujeres",0.001498,03,031,0312,03122,03122001,"Ropa interior, mujeres",False
+03122002,Producto,5,"Pantalones no jeans, mujeres",0.000894,03,031,0312,03122,03122002,"Pantalones no jeans, mujeres",False
+03122003,Producto,5,"Jeans, mujeres",0.00128,03,031,0312,03122,03122003,"Jeans, mujeres",False
+03122004,Producto,5,"Tapado, chaqueta, mujeres",0.000858,03,031,0312,03122,03122004,"Tapado, chaqueta, mujeres",False
+03122005,Producto,5,"Buzo, polera tejidos, mujeres",0.000539,03,031,0312,03122,03122005,"Buzo, polera tejidos, mujeres",False
+03122006,Producto,5,"Buzo, polera no tejidos, mujeres",0.00075,03,031,0312,03122,03122006,"Buzo, polera no tejidos, mujeres",False
+03122007,Producto,5,"Falda, vestido, mujeres",0.000556,03,031,0312,03122,03122007,"Falda, vestido, mujeres",False
+03122008,Producto,5,"Camisa, mujeres",0.000376,03,031,0312,03122,03122008,"Camisa, mujeres",False
+03123,Subclase,4,Prendas para bebés,0.000399,03,031,0312,03123,,Prendas para bebés,False
+03123001,Producto,5,"Pelele, batita, medias, escarpines, buzo, enterito - No Tejidos",0.000399,03,031,0312,03123,03123001,"Pelele, batita, medias, escarpines, buzo, enterito - No Tejidos",False
+03124,Subclase,4,Uniformes para estudiantes,0.000655,03,031,0312,03124,,Uniformes para estudiantes,False
+03124001,Producto,5,"Uniforme, túnica escolar, moña, niños",0.000655,03,031,0312,03124,03124001,"Uniforme, túnica escolar, moña, niños",False
+03125,Subclase,4,Prendas para niños y niñas,0.002934,03,031,0312,03125,,Prendas para niños y niñas,False
+03125001,Producto,5,"Ropa interior, niños",0.000481,03,031,0312,03125,03125001,"Ropa interior, niños",False
+03125002,Producto,5,"Pantalones, calzas, niños",0.000852,03,031,0312,03125,03125002,"Pantalones, calzas, niños",False
+03125003,Producto,5,"Remera, polera, buzos, niños",0.000968,03,031,0312,03125,03125003,"Remera, polera, buzos, niños",False
+03125004,Producto,5,"Ropa deportiva, niños",0.000633,03,031,0312,03125,03125004,"Ropa deportiva, niños",False
+0313,Clase,3,Otras prendas y complementos de vestir,0.000384,03,031,0313,,,Otras prendas y complementos de vestir,False
+03132,Subclase,4,Accesorios de ropa,0.000384,03,031,0313,03132,,Accesorios de ropa,False
+03132001,Producto,5,Accesorios de ropa,0.000384,03,031,0313,03132,03132001,Accesorios de ropa,False
+0314,Clase,3,"Limpieza, reparación, confección y alquiler de ropa",0.000986,03,031,0314,,,"Limpieza, reparación, confección y alquiler de ropa",False
+03141,Subclase,4,Limpieza de ropa,0.000986,03,031,0314,03141,,Limpieza de ropa,False
+03141001,Producto,5,Limpieza de ropa,0.000986,03,031,0314,03141,03141001,Limpieza de ropa,False
+032,Grupo,2,Calzado,0.011119,03,032,,,,Calzado,False
+0321,Clase,3,Zapatos y otros calzados,0.011119,03,032,0321,,,Zapatos y otros calzados,False
+03211,Subclase,4,Calzado para hombres,0.003645,03,032,0321,03211,,Calzado para hombres,False
+03211001,Producto,5,"Zapatos de cuero, hombres",0.000589,03,032,0321,03211,03211001,"Zapatos de cuero, hombres",False
+03211002,Producto,5,"Zapatos no de cuero, hombres",0.000308,03,032,0321,03211,03211002,"Zapatos no de cuero, hombres",False
+03211003,Producto,5,"Calzado deportivo, hombres",0.002748,03,032,0321,03211,03211003,"Calzado deportivo, hombres",False
+03212,Subclase,4,Calzado para mujeres,0.004717,03,032,0321,03212,,Calzado para mujeres,False
+03212001,Producto,5,"Botas de cuero, mujeres",0.000848,03,032,0321,03212,03212001,"Botas de cuero, mujeres",False
+03212002,Producto,5,"Zapatos de cuero, mujeres",0.000616,03,032,0321,03212,03212002,"Zapatos de cuero, mujeres",False
+03212003,Producto,5,"Sandalias y ojotas de cuero, mujeres",0.000494,03,032,0321,03212,03212003,"Sandalias y ojotas de cuero, mujeres",False
+03212004,Producto,5,"Sandalias y ojotas no de cuero, mujeres",0.001207,03,032,0321,03212,03212004,"Sandalias y ojotas no de cuero, mujeres",False
+03212006,Producto,5,"Calzado deportivo, mujeres",0.001552,03,032,0321,03212,03212006,"Calzado deportivo, mujeres",False
+03213,Subclase,4,Calzado para niños y bebés,0.002757,03,032,0321,03213,,Calzado para niños y bebés,False
+03213001,Producto,5,"Sandalias y ojotas no de cuero, niños",0.000384,03,032,0321,03213,03213001,"Sandalias y ojotas no de cuero, niños",False
+03213002,Producto,5,"Calzado deportivo, niños",0.002373,03,032,0321,03213,03213002,"Calzado deportivo, niños",False
+04,División,1,"VIVIENDA, AGUA, ELECTRICIDAD, GAS Y OTROS COMBUSTIBLES",0.129999,04,,,,,Vivienda y servicios,False
+041,Grupo,2,Alquileres reales de vivienda,0.035921,04,041,,,,Alquileres reales de vivienda,False
+0411,Clase,3,Alquileres reales pagados por los inquilinos por la residencia principal,0.035921,04,041,0411,,,Alquileres reales pagados por los inquilinos por la residencia principal,False
+04110,Subclase,4,Alquileres reales pagados por los inquilinos por la residencia principal,0.035921,04,041,0411,04110,,Alquileres reales pagados por los inquilinos por la residencia principal,False
+04110000,Producto,5,Alquileres,0.035921,04,041,0411,04110,04110000,Alquileres,False
+043,Grupo,2,"Mantenimiento, reparación y seguridad de la vivienda",0.009657,04,043,,,,"Mantenimiento, reparación y seguridad de la vivienda",False
+0431,Clase,3,Materiales para el mantenimiento y reparación de la vivienda,0.004515,04,043,0431,,,Materiales para el mantenimiento y reparación de la vivienda,False
+04311,Subclase,4,Materiales para el mantenimiento y reparación de la vivienda,0.004515,04,043,0431,04311,,Materiales para el mantenimiento y reparación de la vivienda,False
+04311001,Producto,5,Pinturas,0.001825,04,043,0431,04311,04311001,Pinturas,False
+04311002,Producto,5,Carpintería metálica y de madera,0.001039,04,043,0431,04311,04311002,Carpintería metálica y de madera,False
+04311003,Producto,5,"Cerámicos, azulejos y otros",0.000734,04,043,0431,04311,04311003,"Cerámicos, azulejos y otros",False
+04311004,Producto,5,"Arena, portland, yeso, enduido",0.000917,04,043,0431,04311,04311004,"Arena, portland, yeso, enduido",False
+0432,Clase,3,"Servicios para el mantenimiento, reparación y seguridad de la vivienda",0.005142,04,043,0432,,,"Servicios para el mantenimiento, reparación y seguridad de la vivienda",False
+04320,Subclase,4,"Servicios para el mantenimiento, reparación y seguridad de la vivienda",0.005142,04,043,0432,04320,,"Servicios para el mantenimiento, reparación y seguridad de la vivienda",False
+04320001,Producto,5,Servicio de albañilería,0.002615,04,043,0432,04320,04320001,Servicio de albañilería,False
+04320002,Producto,5,Servicio de pintura y empapelado,0.000966,04,043,0432,04320,04320002,Servicio de pintura y empapelado,False
+04320003,Producto,5,Sanitaria: reparación o mantenimiento,0.00032,04,043,0432,04320,04320003,Sanitaria: reparación o mantenimiento,False
+04320004,Producto,5,Servicio de vigilancia,0.001241,04,043,0432,04320,04320004,Servicio de vigilancia,False
+044,Grupo,2,Abastecimiento de agua y servicios diversos relacionados,0.028939,04,044,,,,Abastecimiento de agua y servicios diversos relacionados,False
+0441,Clase,3,Suministro de agua,0.011347,04,044,0441,,,Suministro de agua,False
+04411,Subclase,4,Abastecimiento de agua mediante sistemas de redes,0.011347,04,044,0441,04411,,Abastecimiento de agua mediante sistemas de redes,False
+04411000,Producto,5,Suministro de agua (OSE),0.011347,04,044,0441,04411,04411000,Suministro de agua (OSE),False
+0442,Clase,3,Recogida de basuras,0.002669,04,044,0442,,,Recogida de basuras,False
+04420,Subclase,4,Recogida de basuras,0.002669,04,044,0442,04420,,Recogida de basuras,False
+04420000,Producto,5,Tributos domiciliarios,0.002669,04,044,0442,04420,04420000,Tributos domiciliarios,False
+0443,Clase,3,Recogida de aguas residuales,0.001696,04,044,0443,,,Recogida de aguas residuales,False
+04431,Subclase,4,Recolección de aguas residuales a través de sistemas de alcantarillado.,0.001696,04,044,0443,04431,,Recolección de aguas residuales a través de sistemas de alcantarillado.,False
+04431000,Producto,5,Tarifa de saneamiento,0.001696,04,044,0443,04431,04431000,Tarifa de saneamiento,False
+0444,Clase,3,Otros servicios relacionados con la vivienda,0.013227,04,044,0444,,,Otros servicios relacionados con la vivienda,False
+04441,Subclase,4,Cargos de mantenimiento en edificios,0.013227,04,044,0444,04441,,Cargos de mantenimiento en edificios,False
+04441000,Producto,5,Gastos comunes,0.013227,04,044,0444,04441,04441000,Gastos comunes,False
+045,Grupo,2,"Electricidad, gas y otros combustibles",0.055482,04,045,,,,"Electricidad, gas y otros combustibles",False
+0451,Clase,3,Electricidad,0.04239,04,045,0451,,,Electricidad,False
+04510,Subclase,4,Electricidad,0.04239,04,045,0451,04510,,Electricidad,False
+04510000,Producto,5,Suministro de energía eléctrica,0.04239,04,045,0451,04510,04510000,Suministro de energía eléctrica,False
+0452,Clase,3,Gas,0.009133,04,045,0452,,,Gas,False
+04521,Subclase,4,Gas natural a través de redes,0.000876,04,045,0452,04521,,Gas natural a través de redes,False
+04521000,Producto,5,Suministro de gas por cañería,0.000876,04,045,0452,04521,04521000,Suministro de gas por cañería,False
+04522,Subclase,4,Hidrocarburos licuados,0.008257,04,045,0452,04522,,Hidrocarburos licuados,False
+04522000,Producto,5,"Supergas, recarga de garrafa",0.008257,04,045,0452,04522,04522000,"Supergas, recarga de garrafa",False
+0454,Clase,3,Combustibles sólidos,0.003959,04,045,0454,,,Combustibles sólidos,False
+04542,Subclase,4,"Madera combustible, incluye pellets y briquetas",0.003959,04,045,0454,04542,,"Madera combustible, incluye pellets y briquetas",False
+04542001,Producto,5,Leña,0.003959,04,045,0454,04542,04542001,Leña,False
+05,División,1,"MOBILIARIO, ENSERES DOMÉSTICOS y DEMÁS ARTÍCULOS REGULARES DE LOS HOGARES",0.054185,05,,,,,Muebles y hogar,False
+051,Grupo,2,"Mobiliario, enseres domésticos y alfombras sueltas",0.007547,05,051,,,,"Mobiliario, enseres domésticos y alfombras sueltas",False
+0511,Clase,3,"Mobiliario, enseres domésticos y alfombras sueltas",0.007547,05,051,0511,,,"Mobiliario, enseres domésticos y alfombras sueltas",False
+05111,Subclase,4,Muebles para el hogar,0.00691,05,051,0511,05111,,Muebles para el hogar,False
+05111001,Producto,5,Juego de comedor,0.001255,05,051,0511,05111,05111001,Juego de comedor,False
+05111002,Producto,5,"Sofás, sillones, puf",0.002003,05,051,0511,05111,05111002,"Sofás, sillones, puf",False
+05111003,Producto,5,Cama,0.000674,05,051,0511,05111,05111003,Cama,False
+05111004,Producto,5,"Colchón, sommier",0.001797,05,051,0511,05111,05111004,"Colchón, sommier",False
+05111005,Producto,5,"Ropero, placard",0.001181,05,051,0511,05111,05111005,"Ropero, placard",False
+05113,Subclase,4,Equipos de iluminación,0.000637,05,051,0511,05113,,Equipos de iluminación,False
+05113001,Producto,5,Artefactos de iluminación,0.000637,05,051,0511,05113,05113001,Artefactos de iluminación,False
+052,Grupo,2,Textiles para el hogar,0.002336,05,052,,,,Textiles para el hogar,False
+0521,Clase,3,Textiles para el hogar,0.002336,05,052,0521,,,Textiles para el hogar,False
+05212,Subclase,4,Ropa de cama,0.001979,05,052,0521,05212,,Ropa de cama,False
+05212001,Producto,5,"Acolchados, colchas, cubrecamas",0.000825,05,052,0521,05212,05212001,"Acolchados, colchas, cubrecamas",False
+05212002,Producto,5,"Sábanas, fundas",0.001154,05,052,0521,05212,05212002,"Sábanas, fundas",False
+05213,Subclase,4,Mantelería y ropa de baño,0.000357,05,052,0521,05213,,Mantelería y ropa de baño,False
+05213001,Producto,5,Toallas,0.000357,05,052,0521,05213,05213001,Toallas,False
+053,Grupo,2,Electrodomésticos,0.007622,05,053,,,,Electrodomésticos,False
+0531,Clase,3,Grandes electrodomésticos,0.006751,05,053,0531,,,Grandes electrodomésticos,False
+05311,Subclase,4,Principales electrodomésticos de cocina,0.002852,05,053,0531,05311,,Principales electrodomésticos de cocina,False
+05311001,Producto,5,Heladeras,0.001813,05,053,0531,05311,05311001,Heladeras,False
+05311002,Producto,5,Cocinas,0.001039,05,053,0531,05311,05311002,Cocinas,False
+05312,Subclase,4,Principales electrodomésticos de lavandería,0.001558,05,053,0531,05312,,Principales electrodomésticos de lavandería,False
+05312001,Producto,5,Lavarropas,0.001558,05,053,0531,05312,05312001,Lavarropas,False
+05313,Subclase,4,"Calentadroes, aires acondicionados",0.002341,05,053,0531,05313,,"Calentadroes, aires acondicionados",False
+05313001,Producto,5,Calefón eléctrico,0.001177,05,053,0531,05313,05313001,Calefón eléctrico,False
+05313002,Producto,5,Equipo de aire acondicionado,0.001164,05,053,0531,05313,05313002,Equipo de aire acondicionado,False
+0532,Clase,3,Pequeños electrodomésticos,0.000871,05,053,0532,,,Pequeños electrodomésticos,False
+05322,Subclase,4,Pequeños electrodomésticos para preparar bebidas,0.000871,05,053,0532,05322,,Pequeños electrodomésticos para preparar bebidas,False
+05322001,Producto,5,Cafetera y jarra eléctrica,0.000871,05,053,0532,05322,05322001,Cafetera y jarra eléctrica,False
+054,Grupo,2,"Cristalería, vajilla y utensilios domésticos",0.00131,05,054,,,,"Cristalería, vajilla y utensilios domésticos",False
+0540,Clase,3,"Cristalería, vajilla y utensilios domésticos",0.00131,05,054,0540,,,"Cristalería, vajilla y utensilios domésticos",False
+05401,Subclase,4,"Cristalería, cerámica y loza, vajilla",0.000644,05,054,0540,05401,,"Cristalería, cerámica y loza, vajilla",False
+05401001,Producto,5,"Ollas, caldera, etc.",0.000644,05,054,0540,05401,05401001,"Ollas, caldera, etc.",False
+05403,Subclase,4,Utensilios y artículos de cocina no eléctricos.,0.000666,05,054,0540,05403,,Utensilios y artículos de cocina no eléctricos.,False
+05403001,Producto,5,"Mate, termo, bombilla",0.000666,05,054,0540,05403,05403001,"Mate, termo, bombilla",False
+055,Grupo,2,Herramientas y equipos para casa y jardín,0.002141,05,055,,,,Herramientas y equipos para casa y jardín,False
+0551,Clase,3,Herramientas y equipos motorizados,0.000811,05,055,0551,,,Herramientas y equipos motorizados,False
+05510,Subclase,4,Herramientas y equipos motorizados,0.000811,05,055,0551,05510,,Herramientas y equipos motorizados,False
+05510001,Producto,5,"Taladro, sierra, lijadora, pulidora y cortadora de césped",0.000811,05,055,0551,05510,05510001,"Taladro, sierra, lijadora, pulidora y cortadora de césped",False
+0552,Clase,3,Herramientas no motorizadas y accesorios varios,0.00133,05,055,0552,,,Herramientas no motorizadas y accesorios varios,False
+05522,Subclase,4,Accesorios varios,0.00133,05,055,0552,05522,,Accesorios varios,False
+05522001,Producto,5,"Tubos fluorescentes, lámparas eléctricas",0.000743,05,055,0552,05522,05522001,"Tubos fluorescentes, lámparas eléctricas",False
+05522002,Producto,5,Pilas y baterías para uso general,0.000587,05,055,0552,05522,05522002,Pilas y baterías para uso general,False
+056,Grupo,2,Bienes y servicios para el mantenimiento rutinario del hogar,0.033229,05,056,,,,Bienes y servicios para el mantenimiento rutinario del hogar,False
+0561,Clase,3,Artículos para el hogar no duraderos,0.011361,05,056,0561,,,Artículos para el hogar no duraderos,False
+05611,Subclase,4,Productos de limpieza y mantenimiento,0.011361,05,056,0561,05611,,Productos de limpieza y mantenimiento,False
+05611001,Producto,5,"Jabones de limpieza en polvo y en barra, suavizante",0.004071,05,056,0561,05611,05611001,"Jabones de limpieza en polvo y en barra, suavizante",False
+05611002,Producto,5,Blanqueador líquido,0.001192,05,056,0561,05611,05611002,Blanqueador líquido,False
+05611003,Producto,5,Detergente,0.001502,05,056,0561,05611,05611003,Detergente,False
+05611004,Producto,5,"Desengrasadores, desinfectantes, desodorante de ambiente",0.001964,05,056,0561,05611,05611004,"Desengrasadores, desinfectantes, desodorante de ambiente",False
+05611005,Producto,5,"Insecticidas, líquidos o en pastillas y aparatos",0.001431,05,056,0561,05611,05611005,"Insecticidas, líquidos o en pastillas y aparatos",False
+05611006,Producto,5,"Paños de limpieza, franelas, esponjas",0.000549,05,056,0561,05611,05611006,"Paños de limpieza, franelas, esponjas",False
+05611007,Producto,5,Papel de cocina,0.000652,05,056,0561,05611,05611007,Papel de cocina,False
+0562,Clase,3,Servicio doméstico,0.021868,05,056,0562,,,Servicio doméstico,False
+05621,Subclase,4,Servicio doméstico por personal remunerado,0.021868,05,056,0562,05621,,Servicio doméstico por personal remunerado,False
+05621001,Producto,5,Servicio doméstico,0.021868,05,056,0562,05621,05621001,Servicio doméstico,False
+06,División,1,SALUD,0.038537,06,,,,,Salud,False
+061,Grupo,2,Medicamentos y productos sanitarios,0.021128,06,061,,,,Medicamentos y productos sanitarios,False
+0611,Clase,3,Medicamentos,0.017539,06,061,0611,,,Medicamentos,False
+06111,Subclase,4,"Medicamentos, vacunas y otras preparaciones farmacéuticas.",0.017539,06,061,0611,06111,,"Medicamentos, vacunas y otras preparaciones farmacéuticas.",False
+06111001,Producto,5,Analgésicos,0.003071,06,061,0611,06111,06111001,Analgésicos,False
+06111002,Producto,5,Antibióticos,0.000664,06,061,0611,06111,06111002,Antibióticos,False
+06111003,Producto,5,Antiácidos y digestivos,0.000585,06,061,0611,06111,06111003,Antiácidos y digestivos,False
+06111004,Producto,5,Antigripales,0.00076,06,061,0611,06111,06111004,Antigripales,False
+06111005,Producto,5,Psicofármacos,0.000581,06,061,0611,06111,06111005,Psicofármacos,False
+06111006,Producto,5,Medicamentos para afecciones respiratorias,0.000549,06,061,0611,06111,06111006,Medicamentos para afecciones respiratorias,False
+06111007,Producto,5,"Anticonceptivos orales, parches",0.000872,06,061,0611,06111,06111007,"Anticonceptivos orales, parches",False
+06111008,Producto,5,Preservativos,0.000298,06,061,0611,06111,06111008,Preservativos,False
+06111009,Producto,5,Tickets de medicamentos,0.010159,06,061,0611,06111,06111009,Tickets de medicamentos,False
+0613,Clase,3,Productos de asistencia,0.003589,06,061,0613,,,Productos de asistencia,False
+06131,Subclase,4,Productos de asistencia para la visión,0.003589,06,061,0613,06131,,Productos de asistencia para la visión,False
+06131001,Producto,5,Anteojos y lentes de contacto,0.003589,06,061,0613,06131,06131001,Anteojos y lentes de contacto,False
+062,Grupo,2,Servicios de atención ambulatoria,0.017135,06,062,,,,Servicios de atención ambulatoria,False
+0621,Clase,3,Servicios de atención preventiva,0.006765,06,062,0621,,,Servicios de atención preventiva,False
+06219,Subclase,4,Otros servicios de prevención,0.006765,06,062,0621,06219,,Otros servicios de prevención,False
+06219001,Producto,5,Consulta particular médico,0.000583,06,062,0621,06219,06219001,Consulta particular médico,False
+06219002,Producto,5,"Análisis de sangre, orina, otros, particulares",0.001295,06,062,0621,06219,06219002,"Análisis de sangre, orina, otros, particulares",False
+06219003,Producto,5,Tickets de análisis clínicos,0.002917,06,062,0621,06219,06219003,Tickets de análisis clínicos,False
+06219004,Producto,5,Órdenes para consultas médicas,0.00197,06,062,0621,06219,06219004,Órdenes para consultas médicas,False
+0622,Clase,3,Servicios dentales para pacientes ambulatorios,0.00797,06,062,0622,,,Servicios dentales para pacientes ambulatorios,False
+06221,Subclase,4,Servicios preventivos dentales,0.00797,06,062,0622,06221,,Servicios preventivos dentales,False
+06221001,Producto,5,Prótesis dentales y dentadura postiza,0.000855,06,062,0622,06221,06221001,Prótesis dentales y dentadura postiza,False
+06221002,Producto,5,Servicios odontológicos,0.007115,06,062,0622,06221,06221002,Servicios odontológicos,False
+0623,Clase,3,Otros servicios de atención ambulatoria,0.0024,06,062,0623,,,Otros servicios de atención ambulatoria,False
+06232,Subclase,4,Servicios de atención a largo plazo para pacientes ambulatorios,0.0024,06,062,0623,06232,,Servicios de atención a largo plazo para pacientes ambulatorios,False
+06232001,Producto,5,Tratamientos terapéuticos particulares,0.001848,06,062,0623,06232,06232001,Tratamientos terapéuticos particulares,False
+06232002,Producto,5,Medicina no tradicional,0.000552,06,062,0623,06232,06232002,Medicina no tradicional,False
+063,Grupo,2,Servicios de atención hospitalaria,0.000274,06,063,,,,Servicios de atención hospitalaria,False
+0631,Clase,3,Servicios curativos y de rehabilitación para pacientes hospitalizados,0.000274,06,063,0631,,,Servicios curativos y de rehabilitación para pacientes hospitalizados,False
+06310,Subclase,4,Servicios curativos y de rehabilitación para pacientes hospitalizados,0.000274,06,063,0631,06310,,Servicios curativos y de rehabilitación para pacientes hospitalizados,False
+06310001,Producto,5,"Servicio de internación, intervención quirúrgica",0.000274,06,063,0631,06310,06310001,"Servicio de internación, intervención quirúrgica",False
+07,División,1,TRANSPORTE,0.116693,07,,,,,Transporte,False
+071,Grupo,2,Compra de vehículos,0.02854,07,071,,,,Compra de vehículos,False
+0711,Clase,3,Automóviles,0.025376,07,071,0711,,,Automóviles,False
+07111,Subclase,4,Automóviles nuevos,0.025376,07,071,0711,07111,,Automóviles nuevos,False
+07111001,Producto,5,Automóvil o camioneta,0.025376,07,071,0711,07111,07111001,Automóvil o camioneta,False
+0712,Clase,3,Motocicletas,0.002177,07,071,0712,,,Motocicletas,False
+07120,Subclase,4,Motocicletas,0.002177,07,071,0712,07120,,Motocicletas,False
+07120001,Producto,5,Motos,0.002177,07,071,0712,07120,07120001,Motos,False
+0713,Clase,3,Bicicletas,0.000987,07,071,0713,,,Bicicletas,False
+07130,Subclase,4,Bicicletas,0.000987,07,071,0713,07130,,Bicicletas,False
+07130001,Producto,5,Bicicletas,0.000987,07,071,0713,07130,07130001,Bicicletas,False
+072,Grupo,2,Operación de equipo de transporte personal,0.062678,07,072,,,,Operación de equipo de transporte personal,False
+0721,Clase,3,Repuestos y accesorios para equipo de transporte personal,0.00235,07,072,0721,,,Repuestos y accesorios para equipo de transporte personal,False
+07211,Subclase,4,Neumáticos,0.001228,07,072,0721,07211,,Neumáticos,False
+07211001,Producto,5,"Neumáticos, cámaras, cubiertas",0.001228,07,072,0721,07211,07211001,"Neumáticos, cámaras, cubiertas",False
+07212,Subclase,4,"Piezas, repuestos para equipo de transporte personal",0.001122,07,072,0721,07212,,"Piezas, repuestos para equipo de transporte personal",False
+07212001,Producto,5,Accesorios y repuestos de autos,0.001122,07,072,0721,07212,07212001,Accesorios y repuestos de autos,False
+0722,Clase,3,Combustibles y lubricantes para equipo de transporte personal,0.043376,07,072,0722,,,Combustibles y lubricantes para equipo de transporte personal,False
+07221,Subclase,4,Diesel,0.00542,07,072,0722,07221,,Diesel,False
+07221001,Producto,5,"Gas Oil, para transporte personal",0.00542,07,072,0722,07221,07221001,"Gas Oil, para transporte personal",False
+07222,Subclase,4,Gasolina,0.035392,07,072,0722,07222,,Gasolina,False
+07222001,Producto,5,"Nafta, para transporte personal",0.035392,07,072,0722,07222,07222001,"Nafta, para transporte personal",False
+07224,Subclase,4,Lubricantes,0.002564,07,072,0722,07224,,Lubricantes,False
+07224001,Producto,5,"Lubricantes, aceite y cambio de aceite",0.002564,07,072,0722,07224,07224001,"Lubricantes, aceite y cambio de aceite",False
+0723,Clase,3,Mantenimiento y reparación de equipo de transporte personal,0.007326,07,072,0723,,,Mantenimiento y reparación de equipo de transporte personal,False
+07230,Subclase,4,Mantenimiento y reparación de equipo de transporte personal,0.007326,07,072,0723,07230,,Mantenimiento y reparación de equipo de transporte personal,False
+07230001,Producto,5,Chapa y pintura,0.001168,07,072,0723,07230,07230001,Chapa y pintura,False
+07230002,Producto,5,Servicio de auxilio de automotor,0.000555,07,072,0723,07230,07230002,Servicio de auxilio de automotor,False
+07230003,Producto,5,Reparaciones mecánicas de vehículos,0.004946,07,072,0723,07230,07230003,Reparaciones mecánicas de vehículos,False
+07230004,Producto,5,"Servicio de gomería, lavado y engrase",0.000657,07,072,0723,07230,07230004,"Servicio de gomería, lavado y engrase",False
+0724,Clase,3,Otros servicios relacionados con el equipo de transporte personal,0.009626,07,072,0724,,,Otros servicios relacionados con el equipo de transporte personal,False
+07241,Subclase,4,Servicios para estacionamiento,0.001099,07,072,0724,07241,,Servicios para estacionamiento,False
+07241001,Producto,5,"Estacionamiento, alquiler de cochera y garaje",0.001099,07,072,0724,07241,07241001,"Estacionamiento, alquiler de cochera y garaje",False
+07242,Subclase,4,Instalaciones de peaje,0.000412,07,072,0724,07242,,Instalaciones de peaje,False
+07242000,Producto,5,Peajes,0.000412,07,072,0724,07242,07242000,Peajes,False
+07243,Subclase,4,"Clases de manejo, exámenes, licencias y pruebas de idoneidad vial",0.008115,07,072,0724,07243,,"Clases de manejo, exámenes, licencias y pruebas de idoneidad vial",False
+07243000,Producto,5,Patente de rodado,0.007988,07,072,0724,07243,07243000,Patente de rodado,False
+07243001,Producto,5,Licencia de conducir,0.000127,07,072,0724,07243,07243001,Licencia de conducir,False
+073,Grupo,2,Servicios de transporte de pasajeros,0.025475,07,073,,,,Servicios de transporte de pasajeros,False
+0732,Clase,3,Transporte de pasajeros por carretera,0.018643,07,073,0732,,,Transporte de pasajeros por carretera,False
+07321,Subclase,4,Transporte de pasajeros en ómnibus,0.015188,07,073,0732,07321,,Transporte de pasajeros en ómnibus,False
+07321010,Producto,5,Boleto de ómnibus local,0.012696,07,073,0732,07321,07321010,Boleto de ómnibus local,False
+07321020,Producto,5,Transporte interdepartamental y suburbano,0.002492,07,073,0732,07321,07321020,Transporte interdepartamental y suburbano,False
+07322,Subclase,4,Transporte de pasajeros en taxi y coche de alquiler con conductor.,0.003455,07,073,0732,07322,,Transporte de pasajeros en taxi y coche de alquiler con conductor.,False
+07322000,Producto,5,Transporte de pasajeros con chofer,0.003455,07,073,0732,07322,07322000,Transporte de pasajeros con chofer,False
+0733,Clase,3,Transporte de pasajeros por aire,0.006832,07,073,0733,,,Transporte de pasajeros por aire,False
+07332,Subclase,4,"Transporte de pasajeros por aire, internacional",0.006832,07,073,0733,07332,,"Transporte de pasajeros por aire, internacional",False
+07332001,Producto,5,Pasaje de avión,0.006832,07,073,0733,07332,07332001,Pasaje de avión,False
+08,División,1,INFORMACIÓN Y COMUNICACIÓN,0.061832,08,,,,,Información y comunicación,False
+081,Grupo,2,Equipo de información y comunicación,0.007402,08,081,,,,Equipo de información y comunicación,False
+0812,Clase,3,Equipo de telefonía móvil,0.002854,08,081,0812,,,Equipo de telefonía móvil,False
+08120,Subclase,4,Equipo de telefonía móvil,0.002854,08,081,0812,08120,,Equipo de telefonía móvil,False
+08120001,Producto,5,Teléfonos celulares: aparato,0.002854,08,081,0812,08120,08120001,Teléfonos celulares: aparato,False
+0813,Clase,3,Equipo de procesamiento de información,0.002028,08,081,0813,,,Equipo de procesamiento de información,False
+08131,Subclase,4,"Ordenadores, portátiles y tabletas",0.001182,08,081,0813,08131,,"Ordenadores, portátiles y tabletas",False
+08131001,Producto,5,"Computadora, Laptop",0.001015,08,081,0813,08131,08131001,"Computadora, Laptop",False
+08131002,Producto,5,Tablet,0.000167,08,081,0813,08131,08131002,Tablet,False
+08132,Subclase,4,Equipos periféricos y sus componentes consumibles,0.000846,08,081,0813,08132,,Equipos periféricos y sus componentes consumibles,False
+08132001,Producto,5,Cartuchos para impresora,0.000846,08,081,0813,08132,08132001,Cartuchos para impresora,False
+0814,Clase,3,"Equipos para la recepción, grabación y reproducción de sonido y visión",0.00252,08,081,0814,,,"Equipos para la recepción, grabación y reproducción de sonido y visión",False
+08140,Subclase,4,"Equipos para la recepción, grabación y reproducción de sonido y visión",0.00252,08,081,0814,08140,,"Equipos para la recepción, grabación y reproducción de sonido y visión",False
+08140001,Producto,5,Televisor,0.00252,08,081,0814,08140,08140001,Televisor,False
+083,Grupo,2,Servicios de información y comunicación,0.05443,08,083,,,,Servicios de información y comunicación,False
+0831,Clase,3,Servicios de comunicaciones fijas,0.008682,08,083,0831,,,Servicios de comunicaciones fijas,False
+08310,Subclase,4,Servicios de comunicaciones fijas,0.008682,08,083,0831,08310,,Servicios de comunicaciones fijas,False
+08310000,Producto,5,Servicio de telefonía fija,0.008682,08,083,0831,08310,08310000,Servicio de telefonía fija,False
+0832,Clase,3,Servicios de comunicaciones móviles,0.018309,08,083,0832,,,Servicios de comunicaciones móviles,False
+08320,Subclase,4,Servicios de comunicaciones móviles,0.018309,08,083,0832,08320,,Servicios de comunicaciones móviles,False
+08320000,Producto,5,Servicio de telefonía móvil,0.018309,08,083,0832,08320,08320000,Servicio de telefonía móvil,False
+0833,Clase,3,Servicios de provisión de acceso a Internet y servicios de almacenamiento en red,0.007555,08,083,0833,,,Servicios de provisión de acceso a Internet y servicios de almacenamiento en red,False
+08330,Subclase,4,Servicios de provisión de acceso a Internet y servicios de almacenamiento en red,0.007555,08,083,0833,08330,,Servicios de provisión de acceso a Internet y servicios de almacenamiento en red,False
+08330000,Producto,5,Servicio de conexión a Internet por contrato,0.007555,08,083,0833,08330,08330000,Servicio de conexión a Internet por contrato,False
+0839,Clase,3,Otros servicios de información y comunicación,0.019884,08,083,0839,,,Otros servicios de información y comunicación,False
+08391,Subclase,4,Licencias y tarifas de televisión y radio,0.019241,08,083,0839,08391,,Licencias y tarifas de televisión y radio,False
+08391001,Producto,5,Servicio de TV cable,0.019241,08,083,0839,08391,08391001,Servicio de TV cable,False
+08392,Subclase,4,"Suscripción a contenidos audiovisuales, servicios de streaming y alquiler de contenidos audiovisuales",0.000643,08,083,0839,08392,,"Suscripción a contenidos audiovisuales, servicios de streaming y alquiler de contenidos audiovisuales",False
+08392001,Producto,5,Suscripciones por internet,0.000643,08,083,0839,08392,08392001,Suscripciones por internet,False
+09,División,1,"RECREACIÓN, DEPORTE Y CULTURA",0.056618,09,,,,,Recreación y cultura,False
+092,Grupo,2,Otros bienes recreativos,0.006869,09,092,,,,Otros bienes recreativos,False
+0921,Clase,3,"Juegos, juguetes y pasatiempos",0.005468,09,092,0921,,,"Juegos, juguetes y pasatiempos",False
+09211,Subclase,4,"Computadoras de videojuegos, consolas de juegos, aplicaciones y software de juegos",0.000985,09,092,0921,09211,,"Computadoras de videojuegos, consolas de juegos, aplicaciones y software de juegos",False
+09211001,Producto,5,Consola y video juegos,0.000985,09,092,0921,09211,09211001,Consola y video juegos,False
+09212,Subclase,4,"Otros juegos, juguetes y pasatiempos",0.004483,09,092,0921,09212,,"Otros juegos, juguetes y pasatiempos",False
+09212001,Producto,5,Juguetes y juegos,0.002974,09,092,0921,09212,09212001,Juguetes y juegos,False
+09212002,Producto,5,Bicicleta infantil,0.001509,09,092,0921,09212,09212002,Bicicleta infantil,False
+0922,Clase,3,"Equipo para deporte, camping y recreación al aire libre",0.001401,09,092,0922,,,"Equipo para deporte, camping y recreación al aire libre",False
+09221,Subclase,4,Equipo para deporte,0.001401,09,092,0922,09221,,Equipo para deporte,False
+09221001,Producto,5,Pelotas de deportes,0.001401,09,092,0922,09221,09221001,Pelotas de deportes,False
+093,Grupo,2,Jardines y mascotas,0.010795,09,093,,,,Jardines y mascotas,False
+0931,Clase,3,"Jardines, plantas y flores",0.001155,09,093,0931,,,"Jardines, plantas y flores",False
+09312,Subclase,4,"Plantas, semillas y flores",0.001155,09,093,0931,09312,,"Plantas, semillas y flores",False
+09312001,Producto,5,"Plantas, flores",0.001155,09,093,0931,09312,09312001,"Plantas, flores",False
+0932,Clase,3,Mascotas y productos relacionados,0.00964,09,093,0932,,,Mascotas y productos relacionados,False
+09322,Subclase,4,Productos para mascotas y otros animales domésticos,0.00964,09,093,0932,09322,,Productos para mascotas y otros animales domésticos,False
+09322001,Producto,5,Alimentos para animales domésticos,0.008089,09,093,0932,09322,09322001,Alimentos para animales domésticos,False
+09322002,Producto,5,Productos veterinarios,0.001551,09,093,0932,09322,09322002,Productos veterinarios,False
+094,Grupo,2,Servicios recreativos,0.019974,09,094,,,,Servicios recreativos,False
+0945,Clase,3,Servicios veterinarios y otros para mascotas,0.001737,09,094,0945,,,Servicios veterinarios y otros para mascotas,False
+09450,Subclase,4,Servicios veterinarios y otros para mascotas,0.001737,09,094,0945,09450,,Servicios veterinarios y otros para mascotas,False
+09450001,Producto,5,Veterinario,0.001737,09,094,0945,09450,09450001,Veterinario,False
+0946,Clase,3,Servicios recreativos y deportivos,0.007224,09,094,0946,,,Servicios recreativos y deportivos,False
+09462,Subclase,4,Servicios deportivos - Práctica,0.007224,09,094,0946,09462,,Servicios deportivos - Práctica,False
+09462001,Producto,5,Club deportivo y gimnasio,0.007224,09,094,0946,09462,09462001,Club deportivo y gimnasio,False
+0947,Clase,3,Juegos de azar,0.011013,09,094,0947,,,Juegos de azar,False
+09470,Subclase,4,Juegos de azar,0.011013,09,094,0947,09470,,Juegos de azar,False
+09470000,Producto,5,Juegos de azar,0.011013,09,094,0947,09470,09470000,Juegos de azar,False
+096,Grupo,2,Servicios culturales,0.000884,09,096,,,,Servicios culturales,False
+0961,Clase,3,"Cines, teatros, conciertos",0.000884,09,096,0961,,,"Cines, teatros, conciertos",False
+09610,Subclase,4,"Cines, teatros, conciertos",0.000884,09,096,0961,09610,,"Cines, teatros, conciertos",False
+09610001,Producto,5,Entrada al cine,0.000884,09,096,0961,09610,09610001,Entrada al cine,False
+097,Grupo,2,"Periódicos, libros y papelería",0.005941,09,097,,,,"Periódicos, libros y papelería",False
+0971,Clase,3,Libros,0.002544,09,097,0971,,,Libros,False
+09711,Subclase,4,Libros educativos o de texto,0.001342,09,097,0971,09711,,Libros educativos o de texto,False
+09711001,Producto,5,Libros de enseñanza,0.000741,09,097,0971,09711,09711001,Libros de enseñanza,False
+09711002,Producto,5,Textos universitarios y de formación profesional,0.000601,09,097,0971,09711,09711002,Textos universitarios y de formación profesional,False
+09712,Subclase,4,Otros libros,0.001202,09,097,0971,09712,,Otros libros,False
+09712001,Producto,5,"Novelas, ensayos, cuentos, en papel, libros infantiles",0.001202,09,097,0971,09712,09712001,"Novelas, ensayos, cuentos, en papel, libros infantiles",False
+0972,Clase,3,Periódicos y publicaciones periódicas,0.000965,09,097,0972,,,Periódicos y publicaciones periódicas,False
+09721,Subclase,4,"Periódicos, diarios",0.000965,09,097,0972,09721,,"Periódicos, diarios",False
+09721000,Producto,5,"Suscripción a periódicos, semanarios",0.000965,09,097,0972,09721,09721000,"Suscripción a periódicos, semanarios",False
+0974,Clase,3,Material de papelería y dibujo,0.002432,09,097,0974,,,Material de papelería y dibujo,False
+09740,Subclase,4,Material de papelería y dibujo,0.002432,09,097,0974,09740,,Material de papelería y dibujo,False
+09740001,Producto,5,"Lápices, lapiceras",0.000993,09,097,0974,09740,09740001,"Lápices, lapiceras",False
+09740002,Producto,5,"Cuadernos, cuadernolas",0.001061,09,097,0974,09740,09740002,"Cuadernos, cuadernolas",False
+09740003,Producto,5,Hoja para impresora,0.000378,09,097,0974,09740,09740003,Hoja para impresora,False
+098,Grupo,2,Paquetes de vacaciones,0.012155,09,098,,,,Paquetes de vacaciones,False
+0980,Clase,3,Paquetes de vacaciones,0.012155,09,098,0980,,,Paquetes de vacaciones,False
+09800,Subclase,4,Paquetes de vacaciones,0.012155,09,098,0980,09800,,Paquetes de vacaciones,False
+09800002,Producto,5,Paquetes turísticos al exterior,0.012155,09,098,0980,09800,09800002,Paquetes turísticos al exterior,False
+10,División,1,SERVICIOS DE EDUCACIÓN,0.034638,10,,,,,Educación,False
+101,Grupo,2,Educación de la primera infancia y primaria,0.015088,10,101,,,,Educación de la primera infancia y primaria,False
+1010,Clase,3,Educación de la primera infancia y primaria,0.015088,10,101,1010,,,Educación de la primera infancia y primaria,False
+10101,Subclase,4,Educación de la primera infancia,0.005432,10,101,1010,10101,,Educación de la primera infancia,False
+10101000,Producto,5,Enseñanza preescolar,0.005432,10,101,1010,10101,10101000,Enseñanza preescolar,False
+10102,Subclase,4,Educación primaria,0.009656,10,101,1010,10102,,Educación primaria,False
+10102000,Producto,5,Enseñanza primaria,0.009656,10,101,1010,10102,10102000,Enseñanza primaria,False
+102,Grupo,2,Educación secundaria,0.008973,10,102,,,,Educación secundaria,False
+1020,Clase,3,Educación secundaria,0.008973,10,102,1020,,,Educación secundaria,False
+10200,Subclase,4,Educación secundaria,0.008973,10,102,1020,10200,,Educación secundaria,False
+10200000,Producto,5,Enseñanza secundaria,0.008973,10,102,1020,10200,10200000,Enseñanza secundaria,False
+104,Grupo,2,Educación terciaria,0.003591,10,104,,,,Educación terciaria,False
+1040,Clase,3,Educación terciaria,0.003591,10,104,1040,,,Educación terciaria,False
+10400,Subclase,4,Educación terciaria,0.003591,10,104,1040,10400,,Educación terciaria,False
+10400000,Producto,5,"Enseñanza terciaria, enseñanza universitaria",0.003591,10,104,1040,10400,10400000,"Enseñanza terciaria, enseñanza universitaria",False
+105,Grupo,2,Educación no definida por nivel,0.006986,10,105,,,,Educación no definida por nivel,False
+1050,Clase,3,Educación no definida por nivel,0.006986,10,105,1050,,,Educación no definida por nivel,False
+10502,Subclase,4,Otra educación no definida por nivel,0.006986,10,105,1050,10502,,Otra educación no definida por nivel,False
+10502001,Producto,5,"Cursos de música, canto, baile, artes plásticas",0.001463,10,105,1050,10502,10502001,"Cursos de música, canto, baile, artes plásticas",False
+10502002,Producto,5,Enseñanza de idiomas,0.002675,10,105,1050,10502,10502002,Enseñanza de idiomas,False
+10502003,Producto,5,Enseñanza comercial,0.001943,10,105,1050,10502,10502003,Enseñanza comercial,False
+10502004,Producto,5,Clases particulares de apoyo a estudiantes,0.000905,10,105,1050,10502,10502004,Clases particulares de apoyo a estudiantes,False
+11,División,1,RESTAURANTES Y SERVICIOS DE ALOJAMIENTO,0.083084,11,,,,,Restaurantes y alojamiento,False
+111,Grupo,2,Servicios de alimentos y bebidas,0.080028,11,111,,,,Servicios de alimentos y bebidas,False
+1111,Clase,3,"Restaurantes, cafés y similares",0.080028,11,111,1111,,,"Restaurantes, cafés y similares",False
+11111,Subclase,4,"Restaurantes, cafés y similares",0.080028,11,111,1111,11111,,"Restaurantes, cafés y similares",False
+11111001,Producto,5,RH Sandwiches,0.002227,11,111,1111,11111,11111001,RH Sandwiches,False
+11111002,Producto,5,RH Medias lunas y tortugas rellenas,0.001354,11,111,1111,11111,11111002,RH Medias lunas y tortugas rellenas,False
+11111003,Producto,5,RH Sandwiches calientes,0.000844,11,111,1111,11111,11111003,RH Sandwiches calientes,False
+11111004,Producto,5,"RH Café, café con leche, capuchino",0.002056,11,111,1111,11111,11111004,"RH Café, café con leche, capuchino",False
+11111005,Producto,5,RH Chivito,0.002917,11,111,1111,11111,11111005,RH Chivito,False
+11111006,Producto,5,RH Milanesa,0.008602,11,111,1111,11111,11111006,RH Milanesa,False
+11111007,Producto,5,RH Frankfurter al pan,0.000763,11,111,1111,11111,11111007,RH Frankfurter al pan,False
+11111008,Producto,5,RH Hamburguesa de carne roja al pan,0.002341,11,111,1111,11111,11111008,RH Hamburguesa de carne roja al pan,False
+11111009,Producto,5,"RH Tarta salada, porción",0.004433,11,111,1111,11111,11111009,"RH Tarta salada, porción",False
+11111010,Producto,5,RH Empanadas,0.004629,11,111,1111,11111,11111010,RH Empanadas,False
+11111011,Producto,5,RH Carnes rojas con guarnición,0.003038,11,111,1111,11111,11111011,RH Carnes rojas con guarnición,False
+11111012,Producto,5,RH Pescado con guarnición,0.00261,11,111,1111,11111,11111012,RH Pescado con guarnición,False
+11111013,Producto,5,RH Pollo con guarnición,0.003606,11,111,1111,11111,11111013,RH Pollo con guarnición,False
+11111014,Producto,5,RH Plato de pasta,0.004784,11,111,1111,11111,11111014,RH Plato de pasta,False
+11111015,Producto,5,RH Comida de Olla,0.001213,11,111,1111,11111,11111015,RH Comida de Olla,False
+11111016,Producto,5,RH Ensalada completa,0.001745,11,111,1111,11111,11111016,RH Ensalada completa,False
+11111017,Producto,5,"RH Papas fritas, porción",0.001783,11,111,1111,11111,11111017,"RH Papas fritas, porción",False
+11111018,Producto,5,RH Asado a la parrillada,0.003612,11,111,1111,11111,11111018,RH Asado a la parrillada,False
+11111019,Producto,5,"RH Pollo al spiedo, entero",0.001209,11,111,1111,11111,11111019,"RH Pollo al spiedo, entero",False
+11111020,Producto,5,RH Fainá porción,0.00048,11,111,1111,11111,11111020,RH Fainá porción,False
+11111021,Producto,5,RH Pizza porción,0.003005,11,111,1111,11111,11111021,RH Pizza porción,False
+11111022,Producto,5,"RH Muzzarella, porción",0.002216,11,111,1111,11111,11111022,"RH Muzzarella, porción",False
+11111023,Producto,5,RH Pizzeta grande o familiar,0.005273,11,111,1111,11111,11111023,RH Pizzeta grande o familiar,False
+11111024,Producto,5,RH Menú ejecutivo,0.001476,11,111,1111,11111,11111024,RH Menú ejecutivo,False
+11111025,Producto,5,"RH Combo de hamburguesa, papas fritas y refresco",0.003535,11,111,1111,11111,11111025,"RH Combo de hamburguesa, papas fritas y refresco",False
+11111026,Producto,5,RH Helado barrita o cucurucho,0.000735,11,111,1111,11111,11111026,RH Helado barrita o cucurucho,False
+11111027,Producto,5,"RH Helado copa, cassata, vasito, bochas",0.000812,11,111,1111,11111,11111027,"RH Helado copa, cassata, vasito, bochas",False
+11111028,Producto,5,RH Torta dulce porción,0.000847,11,111,1111,11111,11111028,RH Torta dulce porción,False
+11111029,Producto,5,RH Postres,0.001266,11,111,1111,11111,11111029,RH Postres,False
+11111030,Producto,5,RH Agua de mesa,0.000736,11,111,1111,11111,11111030,RH Agua de mesa,False
+11111031,Producto,5,RH Refrescos,0.003057,11,111,1111,11111,11111031,RH Refrescos,False
+11111032,Producto,5,RH Cerveza,0.001689,11,111,1111,11111,11111032,RH Cerveza,False
+11111033,Producto,5,RH Vino,0.00025,11,111,1111,11111,11111033,RH Vino,False
+11111034,Producto,5,"RH Whisky, tragos, otras bebidas blancas",0.000885,11,111,1111,11111,11111034,"RH Whisky, tragos, otras bebidas blancas",False
+112,Grupo,2,Servicios de alojamiento,0.003056,11,112,,,,Servicios de alojamiento,False
+1120,Clase,3,Servicios de alojamiento,0.003056,11,112,1120,,,Servicios de alojamiento,False
+11201,Subclase,4,"Hoteles, moteles, posadas y servicios de alojamiento similares",0.003056,11,112,1120,11201,,"Hoteles, moteles, posadas y servicios de alojamiento similares",False
+11201001,Producto,5,Hotel,0.003056,11,112,1120,11201,11201001,Hotel,False
+12,División,1,SEGUROS Y SERVICIOS FINANCIEROS,0.056905,12,,,,,Seguros y finanzas,False
+121,Grupo,2,Seguros,0.035934,12,121,,,,Seguros,False
+1211,Clase,3,Seguro de vida y accidentes,0.002688,12,121,1211,,,Seguro de vida y accidentes,False
+12110,Subclase,4,Seguro de vida y accidentes,0.002688,12,121,1211,12110,,Seguro de vida y accidentes,False
+12110001,Producto,5,Previsión de servicios fúnebres,0.002688,12,121,1211,12110,12110001,Previsión de servicios fúnebres,False
+1212,Clase,3,Seguro relacionado con la salud,0.02338,12,121,1212,,,Seguro relacionado con la salud,False
+12120,Subclase,4,Seguro relacionado con la salud,0.02338,12,121,1212,12120,,Seguro relacionado con la salud,False
+12120000,Producto,5,Cuota mutual,0.004875,12,121,1212,12120,12120000,Cuota mutual,False
+12120001,Producto,5,Cuota de seguros integrales de salud privados,0.007766,12,121,1212,12120,12120001,Cuota de seguros integrales de salud privados,False
+12120002,Producto,5,Cuota de Emergencia Médico Móvil,0.005136,12,121,1212,12120,12120002,Cuota de Emergencia Médico Móvil,False
+12120003,Producto,5,Servicio de acompañante,0.005603,12,121,1212,12120,12120003,Servicio de acompañante,False
+1213,Clase,3,Seguro relacionado con la vivienda,0.000606,12,121,1213,,,Seguro relacionado con la vivienda,False
+12130,Subclase,4,Seguro relacionado con la vivienda,0.000606,12,121,1213,12130,,Seguro relacionado con la vivienda,False
+12130000,Producto,5,Seguro de vivienda,0.000606,12,121,1213,12130,12130000,Seguro de vivienda,False
+1214,Clase,3,Seguro relacionado con el transporte,0.00926,12,121,1214,,,Seguro relacionado con el transporte,False
+12141,Subclase,4,Seguro de transporte personal,0.00926,12,121,1214,12141,,Seguro de transporte personal,False
+12141000,Producto,5,Seguro de automóvil,0.00926,12,121,1214,12141,12141000,Seguro de automóvil,False
+122,Grupo,2,Servicios financieros,0.020971,12,122,,,,Servicios financieros,False
+1222,Clase,3,Cargos explícitos por corporaciones captadoras de depósitos,0.018787,12,122,1222,,,Cargos explícitos por corporaciones captadoras de depósitos,False
+12220,Subclase,4,Cargos explícitos por corporaciones captadoras de depósitos,0.018787,12,122,1222,12220,,Cargos explícitos por corporaciones captadoras de depósitos,False
+12220001,Producto,5,Pagos por servicios bancarios y de casas bancarias,0.018787,12,122,1222,12220,12220001,Pagos por servicios bancarios y de casas bancarias,False
+1229,Clase,3,Otros servicios financieros,0.002184,12,122,1229,,,Otros servicios financieros,False
+12299,Subclase,4,Otros servicios financieros,0.002184,12,122,1229,12299,,Otros servicios financieros,False
+12299001,Producto,5,Costo o renovación de tarjeta de crédito o débito,0.002184,12,122,1229,12299,12299001,Costo o renovación de tarjeta de crédito o débito,False
+13,División,1,"CUIDADO PERSONAL, PROTECCIÓN SOCIAL Y BIENES DIVERSOS",0.043528,13,,,,,Cuidado personal y otros,False
+131,Grupo,2,Cuidado personal,0.036256,13,131,,,,Cuidado personal,False
+1312,Clase,3,"Otros aparatos, artículos y productos para el cuidado personal",0.026871,13,131,1312,,,"Otros aparatos, artículos y productos para el cuidado personal",False
+13120,Subclase,4,"Otros aparatos, artículos y productos para el cuidado personal",0.026871,13,131,1312,13120,,"Otros aparatos, artículos y productos para el cuidado personal",False
+13120001,Producto,5,"Talco, polvo para los pies",0.000241,13,131,1312,13120,13120001,"Talco, polvo para los pies",False
+13120002,Producto,5,"Jabón de tocador, líquido o en barra, gel de ducha",0.002318,13,131,1312,13120,13120002,"Jabón de tocador, líquido o en barra, gel de ducha",False
+13120003,Producto,5,Espuma de afeitar,0.001894,13,131,1312,13120,13120003,Espuma de afeitar,False
+13120004,Producto,5,Pasta dental,0.002458,13,131,1312,13120,13120004,Pasta dental,False
+13120005,Producto,5,"Shampoo, acondicionador, savia, cremas para el cabello",0.004454,13,131,1312,13120,13120005,"Shampoo, acondicionador, savia, cremas para el cabello",False
+13120006,Producto,5,Desodorantes y antitranspirantes,0.003634,13,131,1312,13120,13120006,Desodorantes y antitranspirantes,False
+13120007,Producto,5,Papel higiénico,0.002798,13,131,1312,13120,13120007,Papel higiénico,False
+13120008,Producto,5,"Toallas higiénicas femeninas, protectores diarios, tampones",0.001724,13,131,1312,13120,13120008,"Toallas higiénicas femeninas, protectores diarios, tampones",False
+13120009,Producto,5,Pañales desechables,0.00258,13,131,1312,13120,13120009,Pañales desechables,False
+13120010,Producto,5,Cosméticos y perfumes,0.002004,13,131,1312,13120,13120010,Cosméticos y perfumes,False
+13120011,Producto,5,"Cremas para la piel, hidratantes, nutritivas",0.001156,13,131,1312,13120,13120011,"Cremas para la piel, hidratantes, nutritivas",False
+13120012,Producto,5,Protectores solares,0.000585,13,131,1312,13120,13120012,Protectores solares,False
+13120013,Producto,5,"Tintas, gel, cera, espuma, modelador para el cabello",0.001025,13,131,1312,13120,13120013,"Tintas, gel, cera, espuma, modelador para el cabello",False
+1313,Clase,3,Salones de peluquería y establecimientos de acicalamiento personal,0.009385,13,131,1313,,,Salones de peluquería y establecimientos de acicalamiento personal,False
+13131,Subclase,4,Peluquería,0.008531,13,131,1313,13131,,Peluquería,False
+13131001,Producto,5,"Peluquería de hombre, niño",0.001897,13,131,1313,13131,13131001,"Peluquería de hombre, niño",False
+13131002,Producto,5,Peluquería de mujer,0.006634,13,131,1313,13131,13131002,Peluquería de mujer,False
+13132,Subclase,4,Tratamientos de acicalamiento personal,0.000854,13,131,1313,13132,,Tratamientos de acicalamiento personal,False
+13132001,Producto,5,"Depilación, pedicuría, manicuría",0.000854,13,131,1313,13132,13132001,"Depilación, pedicuría, manicuría",False
+132,Grupo,2,Efectos personales NCP,0.001325,13,132,,,,Efectos personales NCP,False
+1321,Clase,3,Joyas y relojes,0.000439,13,132,1321,,,Joyas y relojes,False
+13211,Subclase,4,Joyas y relojes,0.000439,13,132,1321,13211,,Joyas y relojes,False
+13211001,Producto,5,"Joyas, bijouterie",0.000439,13,132,1321,13211,13211001,"Joyas, bijouterie",False
+1329,Clase,3,Otros efectos personales,0.000886,13,132,1329,,,Otros efectos personales,False
+13291,Subclase,4,Artículos de viaje y artículos para bebés y otros efectos personales.,0.000886,13,132,1329,13291,,Artículos de viaje y artículos para bebés y otros efectos personales.,False
+13291001,Producto,5,Carteras,0.000445,13,132,1329,13291,13291001,Carteras,False
+13291002,Producto,5,Mochila,0.000441,13,132,1329,13291,13291002,Mochila,False
+133,Grupo,2,Protección social,0.000897,13,133,,,,Protección social,False
+1330,Clase,3,Protección social,0.000897,13,133,1330,,,Protección social,False
+13302,Subclase,4,Residencias no médicas para ancianos y residencias para discapacitados,0.000897,13,133,1330,13302,,Residencias no médicas para ancianos y residencias para discapacitados,False
+13302001,Producto,5,Residenciales de ancianos,0.000897,13,133,1330,13302,13302001,Residenciales de ancianos,False
+139,Grupo,2,Otros servicios NEP,0.00505,13,139,,,,Otros servicios NEP,False
+1390,Clase,3,Otros servicios NEP,0.00505,13,139,1390,,,Otros servicios NEP,False
+13909,Subclase,4,Otros servicios NEP,0.00505,13,139,1390,13909,,Otros servicios NEP,False
+13909001,Producto,5,Servicios de abogados,0.001375,13,139,1390,13909,13909001,Servicios de abogados,False
+13909002,Producto,5,Servicios de escribanos,0.002902,13,139,1390,13909,13909002,Servicios de escribanos,False
+13909003,Producto,5,Trámite para obtención del pasaporte,0.000773,13,139,1390,13909,13909003,Trámite para obtención del pasaporte,False

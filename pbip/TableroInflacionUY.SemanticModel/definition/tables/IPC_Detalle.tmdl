@@ -1,0 +1,43 @@
+table IPC_Detalle
+	lineageTag: e8396b0f-a7f4-4c5e-90a7-02826748101c
+
+	column 'Fecha'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 1b6ddd5a-7aa2-414b-81c0-dac9040e176c
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodItem'
+		dataType: string
+		isHidden
+		lineageTag: 92472daa-9a63-475a-9cb2-eb96f3dca4a6
+		summarizeBy: none
+		sourceColumn: CodItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Indice'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 079e8f15-e090-4f95-9fd6-81c7dee07f29
+		summarizeBy: none
+		sourceColumn: Indice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition IPC_Detalle = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "ipc_detalle_2022.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha", type date}, {"CodItem", type text}, {"Indice", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

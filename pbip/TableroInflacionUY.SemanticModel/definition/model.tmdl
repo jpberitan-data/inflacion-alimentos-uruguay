@@ -1,0 +1,17 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-UY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["CarpetaDatos","Divisiones","ItemsIPC","IPC_Divisiones","IPC_Detalle"]
+
+ref table Calendario
+ref table Divisiones
+ref table ItemsIPC
+ref table IPC_Divisiones
+ref table IPC_Detalle
+ref table Medidas
+
