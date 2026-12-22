@@ -1,16 +1,16 @@
-relationship a3a74949-a68d-4f23-8c65-a4703eb1b8e2
+relationship 662819aa-e7d5-4348-9894-e0a6b87680e4
 	fromColumn: IPC_Divisiones.Fecha
 	toColumn: Calendario.Date
 
-relationship bafbe26b-9937-4bdc-9f17-9f6c4c2fd7ce
+relationship 0e34fb3d-217e-4530-8811-36b78b6b1db6
 	fromColumn: IPC_Detalle.Fecha
 	toColumn: Calendario.Date
 
-relationship abad86cd-0cab-415c-b60d-33d7ff17bdde
+relationship 987a5f3e-e963-4daa-bff8-c620472577ad
 	fromColumn: IPC_Divisiones.CodDivision
 	toColumn: Divisiones.CodDivision
 
-relationship dc91e007-3595-40a4-9c47-fc8213ad0323
+relationship d5bf6741-64ef-4e97-b0ed-648fb1a1e8c5
 	fromColumn: IPC_Detalle.CodItem
 	toColumn: ItemsIPC.CodItem
 

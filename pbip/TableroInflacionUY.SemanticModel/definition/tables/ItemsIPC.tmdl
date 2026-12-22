@@ -1,9 +1,9 @@
 table ItemsIPC
-	lineageTag: 4c93a77e-d63f-4bf9-a15c-f68186379036
+	lineageTag: 830c9edd-aaa6-453e-8a18-7fb750ce9dbd
 
 	column 'CodItem'
 		dataType: string
-		lineageTag: 5736a1a9-60c2-472f-8516-93ba97999847
+		lineageTag: 643ca871-ddbb-402b-8a51-bda6311e145c
 		summarizeBy: none
 		sourceColumn: CodItem
 
@@ -11,7 +11,7 @@ table ItemsIPC
 
 	column 'Nivel'
 		dataType: string
-		lineageTag: e2623807-9763-4703-8100-a1d53247848d
+		lineageTag: b3b38694-b5f0-4560-890f-9acc232bfc95
 		summarizeBy: none
 		sourceColumn: Nivel
 
@@ -19,7 +19,7 @@ table ItemsIPC
 
 	column 'NivelNum'
 		dataType: int64
-		lineageTag: 1a0a66bd-08b9-4e06-91ab-204cc8586b28
+		lineageTag: b2ba800d-62e8-418e-878e-62fd0442157f
 		summarizeBy: none
 		sourceColumn: NivelNum
 
@@ -27,7 +27,7 @@ table ItemsIPC
 
 	column 'Descripcion'
 		dataType: string
-		lineageTag: 87bf5048-50db-4f7e-84d5-4f44bd36a95c
+		lineageTag: ed6b5e19-e40d-4ca4-bb21-b8691d4923ac
 		summarizeBy: none
 		sourceColumn: Descripcion
 
@@ -36,7 +36,7 @@ table ItemsIPC
 	column 'Ponderacion'
 		dataType: double
 		formatString: 0.000000
-		lineageTag: bad8a654-9554-4465-9485-ec682769b730
+		lineageTag: e4524b42-81c4-41fa-be6f-74d4c082d23c
 		summarizeBy: none
 		sourceColumn: Ponderacion
 
@@ -44,7 +44,7 @@ table ItemsIPC
 
 	column 'CodDivision'
 		dataType: string
-		lineageTag: 4a100c9b-fc9f-4e4f-8fa0-ab92ed105cec
+		lineageTag: faa42087-4365-4302-957a-abc3323b0a54
 		summarizeBy: none
 		sourceColumn: CodDivision
 
@@ -52,7 +52,7 @@ table ItemsIPC
 
 	column 'CodGrupo'
 		dataType: string
-		lineageTag: c014f8a6-6c51-43f9-85e0-8a9057cd8c74
+		lineageTag: 441bab75-b532-4f0d-90c3-0bc78ca91bee
 		summarizeBy: none
 		sourceColumn: CodGrupo
 
@@ -60,7 +60,7 @@ table ItemsIPC
 
 	column 'CodClase'
 		dataType: string
-		lineageTag: 5dd599d6-ac5f-4703-a5d5-f734d55237cf
+		lineageTag: ed02cd14-12a2-4762-b29c-c287f2f321c1
 		summarizeBy: none
 		sourceColumn: CodClase
 
@@ -68,7 +68,7 @@ table ItemsIPC
 
 	column 'CodSubclase'
 		dataType: string
-		lineageTag: e424a44f-07a5-4e0b-8e5b-2870d5a34305
+		lineageTag: a4f298c3-3ebc-42c0-bc01-484dba7cc8fe
 		summarizeBy: none
 		sourceColumn: CodSubclase
 
@@ -76,7 +76,7 @@ table ItemsIPC
 
 	column 'CodProducto'
 		dataType: string
-		lineageTag: dc81ec1e-e367-4408-bfba-d1cf432cd3f9
+		lineageTag: ca044ccf-c7fe-432c-bcdf-e3200e1b4d7c
 		summarizeBy: none
 		sourceColumn: CodProducto
 
@@ -84,7 +84,7 @@ table ItemsIPC
 
 	column 'Nombre'
 		dataType: string
-		lineageTag: 9fc5261b-bdde-4fd5-83b5-88acf0aadda3
+		lineageTag: 80e94d33-2a02-4c18-8f1c-8268dd8d6177
 		summarizeBy: none
 		sourceColumn: Nombre
 
@@ -92,7 +92,7 @@ table ItemsIPC
 
 	column 'EsAlimentos'
 		dataType: boolean
-		lineageTag: bd7e3c22-800e-4443-8977-83d6d6f93145
+		lineageTag: dd347ee0-e59a-4f9c-afa2-98a071eb2c32
 		summarizeBy: none
 		sourceColumn: EsAlimentos
 

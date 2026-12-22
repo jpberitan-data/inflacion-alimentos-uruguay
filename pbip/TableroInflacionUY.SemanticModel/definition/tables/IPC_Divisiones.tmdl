@@ -1,11 +1,11 @@
 table IPC_Divisiones
-	lineageTag: 965cecc5-2091-487d-9d0a-0330ed90452a
+	lineageTag: 9a6eaefb-e0dd-4136-8b5e-92210aebdd0b
 
 	column 'Fecha'
 		dataType: dateTime
 		isHidden
 		formatString: Short Date
-		lineageTag: 4db17fc8-a2bf-4a94-b0c0-97b7eeab519a
+		lineageTag: cd361fea-fb93-41d5-a717-deb42632cd9a
 		summarizeBy: none
 		sourceColumn: Fecha
 
@@ -14,7 +14,7 @@ table IPC_Divisiones
 	column 'CodDivision'
 		dataType: string
 		isHidden
-		lineageTag: 4f262118-3057-40da-a40f-45ce45af091d
+		lineageTag: 03470cd4-94dd-4f64-9b3e-5770e215264d
 		summarizeBy: none
 		sourceColumn: CodDivision
 
@@ -23,7 +23,7 @@ table IPC_Divisiones
 	column 'Indice'
 		dataType: double
 		formatString: 0.00
-		lineageTag: 00c860c1-15cc-4d7a-a5e6-a80b44257d4e
+		lineageTag: 6b887897-ee70-4e65-916e-80f334412697
 		summarizeBy: none
 		sourceColumn: Indice
 

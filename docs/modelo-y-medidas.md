@@ -288,3 +288,42 @@ VAR NombreMes = SWITCH ( MONTH ( F ), 1, "enero", 2, "febrero", 3, "marzo", 4, "
 RETURN
     "IPC Uruguay, INE · último dato: " & NombreMes & " " & YEAR ( F )
 ```
+
+## Medidas de la historia (serie «Kilos y pesos»)
+
+Se sumaron para las páginas con título-conclusión.
+
+**Var interanual corte vacuno %**
+
+```dax
+Var interanual corte vacuno % =
+IF (
+    SELECTEDVALUE ( ItemsIPC[CodItem] ) IN { "01122101", "01122102", "01122103", "01122104", "01122105", "01122106", "01122107", "01122108", "01122109", "01122110", "01122111", "01122112", "01122113" },
+    [Var interanual producto %]
+)
+```
+
+**Var interanual pollo y cerdo %**
+
+```dax
+Var interanual pollo y cerdo % =
+IF (
+    SELECTEDVALUE ( ItemsIPC[CodItem] ) IN { "01122201", "01122202", "01122401", "01122402", "01122403" },
+    [Var interanual producto %]
+)
+```
+
+**Incidencia carne en alimentos (pp)**
+
+```dax
+Incidencia carne en alimentos (pp) =
+CALCULATE ( [Incidencia en alimentos (pp)], ItemsIPC[CodItem] = "0112" )
+```
+
+**Parte de la carne en alimentos %**
+
+```dax
+Parte de la carne en alimentos % =
+DIVIDE ( [Incidencia carne en alimentos (pp)], CALCULATE ( [Var interanual %], Divisiones[CodDivision] = "01" ) * 100 )
+```
+

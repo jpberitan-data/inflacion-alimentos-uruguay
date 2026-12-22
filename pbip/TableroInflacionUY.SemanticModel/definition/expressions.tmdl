@@ -1,5 +1,5 @@
 expression CarpetaDatos = "C:\TableroInflacionUY\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 5b395fef-c83b-4439-9db0-7d8403d7f2ce
+	lineageTag: 2dd54017-4ada-4359-b0d6-39baeae2651c
 
 	annotation PBI_NavigationStepName = Navegación
 

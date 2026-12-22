@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "c31843a5159b6f050098",
+  "position": {
+    "x": 66,
+    "y": 12,
+    "z": 0,
+    "width": 858,
+    "height": 64,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Todos los cortes vacunos subieron más de 11%",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "22pt",
+                      "color": "#F4EFE3",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

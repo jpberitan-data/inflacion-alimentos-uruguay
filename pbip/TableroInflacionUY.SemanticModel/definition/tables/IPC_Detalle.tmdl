@@ -1,11 +1,11 @@
 table IPC_Detalle
-	lineageTag: e8396b0f-a7f4-4c5e-90a7-02826748101c
+	lineageTag: 7a0e8943-b6e0-4dc0-93f9-331900672dd9
 
 	column 'Fecha'
 		dataType: dateTime
 		isHidden
 		formatString: Short Date
-		lineageTag: 1b6ddd5a-7aa2-414b-81c0-dac9040e176c
+		lineageTag: bf5f4251-94bc-4e50-9e2c-8b2e23ae8430
 		summarizeBy: none
 		sourceColumn: Fecha
 
@@ -14,7 +14,7 @@ table IPC_Detalle
 	column 'CodItem'
 		dataType: string
 		isHidden
-		lineageTag: 92472daa-9a63-475a-9cb2-eb96f3dca4a6
+		lineageTag: d083580e-cf03-4545-ab5a-348b05584757
 		summarizeBy: none
 		sourceColumn: CodItem
 
@@ -23,7 +23,7 @@ table IPC_Detalle
 	column 'Indice'
 		dataType: double
 		formatString: 0.00
-		lineageTag: 079e8f15-e090-4f95-9fd6-81c7dee07f29
+		lineageTag: eedd90c0-4011-47b5-b736-5ec21e65256b
 		summarizeBy: none
 		sourceColumn: Indice
 

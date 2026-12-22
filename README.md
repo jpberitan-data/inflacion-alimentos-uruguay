@@ -20,9 +20,12 @@ Dentro de alimentos, la carne explica más de la mitad de la suba y la fruta la 
 
 ## Páginas
 
-1. **Resumen:** inflación interanual general y de alimentos, la brecha entre las dos y su evolución desde 2011.
-2. **Qué empuja la inflación:** cuántos puntos aporta cada división a la inflación general.
-3. **Alimentos en detalle:** aporte de cada clase (carne, hortalizas, frutas…) y los productos que más subieron y bajaron.
+Cada página tiene como título su conclusión, para que el tablero se lea como una historia.
+
+1. **Los alimentos no suben más: pesan más:** inflación general y de alimentos, y la brecha entre las dos.
+2. **Lo que más empuja no es lo que más sube:** puntos que aporta cada división a la inflación general.
+3. **Adentro de alimentos, manda la carne:** aporte de cada clase y los productos que más subieron y bajaron.
+4. **Todos los cortes vacunos subieron más de 11%:** suba de cada corte, contra pollo y cerdo.
 
 ## Diseño
 
@@ -31,6 +34,19 @@ Los tableros comparten una misma identidad visual: franja superior verde con mi 
 - `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
 - `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
 - Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
+
+## Parte de la serie «Kilos y pesos» (capítulo 2)
+
+Seis tableros con datos públicos que desarman totales que parecen simples: ¿se vendió más, o se vendió más caro?
+
+| Capítulo | Tablero | Pregunta |
+|---|---|---|
+| 1 | [Exportaciones de carne](https://github.com/jpberitan-data/exportaciones-carne-uruguay) | ¿El récord de 2025 fue de toneladas o de precio? |
+| 2 | [Inflación de alimentos](https://github.com/jpberitan-data/inflacion-alimentos-uruguay) | ¿Qué empuja la inflación, y por qué la carne? |
+| 3 | [Del puerto al súper](https://github.com/jpberitan-data/del-puerto-al-super) | Si afuera pagan más por la carne, ¿acá la pagamos más cara? |
+| 4 | [Ventas de un comercio online](https://github.com/jpberitan-data/ventas-retail-online) | ¿Creció por más pedidos o por más ticket? |
+| 5 | [Concentración de compradores](https://github.com/jpberitan-data/concentracion-de-compradores) | ¿Cuánto se depende de los clientes más grandes? |
+| 6 | [Plantilla de precio, volumen y mezcla](https://github.com/jpberitan-data/plantilla-precio-volumen-mezcla) | ¿Cómo desarmar cualquier total en tres efectos? |
 
 ## Fuente
 

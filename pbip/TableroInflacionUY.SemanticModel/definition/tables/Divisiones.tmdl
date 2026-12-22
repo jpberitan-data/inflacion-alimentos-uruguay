@@ -1,9 +1,9 @@
 table Divisiones
-	lineageTag: 4d504b1a-e6f8-4972-811b-158b00300677
+	lineageTag: dabb7060-db6d-410c-bb07-3be896404b16
 
 	column 'CodDivision'
 		dataType: string
-		lineageTag: 41c7e61f-44ba-4380-b7b3-a30a964f41c9
+		lineageTag: f07e091b-5d43-4dc5-8560-fe3bdebe171e
 		summarizeBy: none
 		sourceColumn: CodDivision
 
@@ -11,7 +11,7 @@ table Divisiones
 
 	column 'Division'
 		dataType: string
-		lineageTag: 813c6d64-10a0-4771-8d85-41317eac09ef
+		lineageTag: b4e4e8cc-f92b-41be-93e5-8618587cd3b0
 		summarizeBy: none
 		sourceColumn: Division
 
@@ -19,7 +19,7 @@ table Divisiones
 
 	column 'DivisionCorta'
 		dataType: string
-		lineageTag: 422e759c-41eb-4e94-8a93-3a4d87663f9e
+		lineageTag: c41eb38b-1788-4a4b-8183-73a711e29ca1
 		summarizeBy: none
 		sourceColumn: DivisionCorta
 
@@ -28,7 +28,7 @@ table Divisiones
 	column 'Ponderacion'
 		dataType: double
 		formatString: 0.0000
-		lineageTag: 30beea88-723e-4f7f-8ae6-c88a0f81b895
+		lineageTag: c7cd09f3-8ee2-48b8-ad9d-88625e455e9e
 		summarizeBy: none
 		sourceColumn: Ponderacion
 
@@ -36,7 +36,7 @@ table Divisiones
 
 	column 'Orden'
 		dataType: int64
-		lineageTag: 882e37a7-b7ac-457d-97e7-12f632d9de42
+		lineageTag: 809615f4-5516-424e-a1f8-24ad59a63a92
 		summarizeBy: none
 		sourceColumn: Orden
 
@@ -44,7 +44,7 @@ table Divisiones
 
 	column 'EsAlimentos'
 		dataType: boolean
-		lineageTag: 3df4d39c-ae37-4e0e-b803-7b0228bb769a
+		lineageTag: a838617f-5e4e-44ff-96c4-e1f041a74d90
 		summarizeBy: none
 		sourceColumn: EsAlimentos
 

@@ -192,6 +192,18 @@ VAR Prod =
     )
 RETURN
     IF ( COUNTROWS ( Prod ) = 1, CALCULATE ( [Var interanual ítem %], Prod ) )''')
+m('Var interanual corte vacuno %', 'Detalle alimentos', '0.0%', '''
+IF (
+    SELECTEDVALUE ( ItemsIPC[CodItem] ) IN { "01122101", "01122102", "01122103", "01122104", "01122105", "01122106", "01122107", "01122108", "01122109", "01122110", "01122111", "01122112", "01122113" },
+    [Var interanual producto %]
+)''', 'Suba en 12 meses de cada corte de carne vacuna; en blanco para el resto de los productos.')
+m('Var interanual pollo y cerdo %', 'Detalle alimentos', '0.0%', '''
+IF (
+    SELECTEDVALUE ( ItemsIPC[CodItem] ) IN { "01122201", "01122202", "01122401", "01122402", "01122403" },
+    [Var interanual producto %]
+)''', 'Suba en 12 meses de pollo y cerdo, para comparar con la carne vacuna.')
+m('Incidencia carne en alimentos (pp)', 'Detalle alimentos', '0.00', 'CALCULATE ( [Incidencia en alimentos (pp)], ItemsIPC[CodItem] = "0112" )', 'Puntos de la inflación de alimentos que aporta la clase Carne y derivados.')
+m('Parte de la carne en alimentos %', 'Detalle alimentos', '0%', 'DIVIDE ( [Incidencia carne en alimentos (pp)], CALCULATE ( [Var interanual %], Divisiones[CodDivision] = "01" ) * 100 )', 'Qué parte de la suba de alimentos explica la carne.')
 m('Último dato (texto)', 'Textos', '', '''
 VAR F = CALCULATE ( MAX ( IPC_Divisiones[Fecha] ), REMOVEFILTERS ( Calendario ) )
 VAR NombreMes = SWITCH ( MONTH ( F ), 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio", 8, "agosto", 9, "setiembre", 10, "octubre", 11, "noviembre", 12, "diciembre" )
@@ -260,15 +272,15 @@ def textbox(page, key, x, y, wd, ht, runs):
 B = {"fontWeight": "bold", "fontSize": "20pt", "color": "#252423"}
 SUB = {"fontSize": "11pt", "color": "#605E5C"}
 TXTS = {"fontSize": "12pt", "color": "#252423"}
-pages = [('p1', 'Resumen'), ('p2', 'Qué empuja la inflación'), ('p3', 'Alimentos en detalle')]
+pages = [('p1', '1 · Alimentos y general'), ('p2', '2 · Qué empuja'), ('p3', '3 · Adentro de alimentos'), ('p4', '4 · La carne')]
 for pid, disp in pages:
     wj(f'{RP}/definition/pages/{hx(pid)}/page.json', {"$schema": f"{S}/definition/page/1.0.0/schema.json", "name": hx(pid), "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280})
 wj(f'{RP}/definition/pages/pages.json', {"$schema": f"{S}/definition/pagesMetadata/1.0.0/schema.json", "pageOrder": [hx(p) for p, _ in pages], "activePageName": hx('p1')})
 
-INS1 = ('En noviembre de 2026 la inflación de alimentos (4,97%) quedó al nivel de la general (5,04%), '
+INS1 = ('Los alimentos no suben más que el resto: pesan más. En noviembre de 2026 la inflación de alimentos (4,97%) quedó al nivel de la general (5,04%), '
         'después de estar por encima casi todo el período: lo hizo en 117 de los 180 meses desde diciembre de 2011.')
 # Page 1
-textbox('p1', 'titulo', 24, 12, 900, 64, [[('Inflación de alimentos en Uruguay', B)]])
+textbox('p1', 'titulo', 24, 12, 900, 64, [[('Los alimentos no suben más: pesan más', B)]])
 vis('p1', 'sub', 'card', 930, 16, 326, 56, roles={"Values": [F_meas('Último dato (texto)')]},
     objects={"labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "10D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#605E5C'"}}}}}}}], "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]})
 cards = [('k1', 'Var interanual General %', 'Inflación general (12 meses)'), ('k2', 'Var interanual Alimentos %', 'Inflación de alimentos (12 meses)'),
@@ -281,7 +293,7 @@ vis('p1', 'brecha', 'clusteredColumnChart', 860, 224, 396, 300, roles={"Category
     title='Brecha a fin de cada año (pp)', z=11)
 textbox('p1', 'insight', 860, 540, 396, 164, [[('Lo que muestran los datos', {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"})], [(INS1, TXTS)]])
 # Page 2
-textbox('p2', 'titulo', 24, 12, 1232, 64, [[('Qué empuja la inflación: aporte de cada división (pp)', B)]])
+textbox('p2', 'titulo', 24, 12, 1232, 64, [[('Lo que más empuja no es lo que más sube', B)]])
 bar_color = {"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": F_meas('Color barra división')}}}}}]}
 vis('p2', 'incid', 'clusteredBarChart', 24, 88, 640, 616, roles={"Category": [F_col('Divisiones', 'DivisionCorta')], "Y": [F_meas('Incidencia interanual (pp)')]},
     title='Puntos de la inflación interanual que aporta cada división', sort=(F_meas('Incidencia interanual (pp)'), 'Descending'), objects=bar_color, z=1)
@@ -291,13 +303,24 @@ vis('p2', 'kinc', 'card', 680, 504, 280, 120, roles={"Values": [F_meas('Incidenc
 vis('p2', 'kpeso', 'card', 976, 504, 280, 120, roles={"Values": [F_meas('Peso de Alimentos en la inflación %')]}, title='Parte de la inflación que explica Alimentos', z=4)
 textbox('p2', 'insight', 680, 636, 576, 68, [[('Alimentos aporta 1,32 de los 5,04 puntos: es la división que más empuja, aunque su suba no sea la más alta. Transporte (7,7%) y Restaurantes (7,5%) suben más, pero pesan menos en la canasta.', TXTS)]])
 # Page 3
-textbox('p3', 'titulo', 24, 12, 1232, 64, [[('Alimentos en detalle: qué productos explican la suba', B)]])
+textbox('p3', 'titulo', 24, 12, 1232, 64, [[('Adentro de alimentos, manda la carne', B)]])
 vis('p3', 'clases', 'clusteredBarChart', 24, 88, 600, 400, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Incidencia clase (pp)')]},
     title='Puntos de la inflación de alimentos que aporta cada clase', sort=(F_meas('Incidencia clase (pp)'), 'Descending'), z=1)
 vis('p3', 'tabla', 'tableEx', 640, 88, 616, 616, roles={"Values": [F_col('ItemsIPC', 'Nombre'), F_meas('Var interanual producto %'), F_meas('Incidencia producto (pp)')]},
     title='Productos: suba en 12 meses y aporte (pp)', sort=(F_meas('Incidencia producto (pp)'), 'Descending'), z=2)
 vis('p3', 'acum', 'lineChart', 24, 504, 600, 200, roles={"Category": [F_col('Calendario', 'InicioMes')], "Y": [F_meas('Var desde oct-2022 Alimentos %'), F_meas('Var desde oct-2022 General %')]},
     title='Suba acumulada desde octubre 2022', z=3)
+# Page 4: la carne (lleva la historia al capítulo siguiente)
+textbox('p4', 'titulo', 24, 12, 900, 64, [[('Todos los cortes vacunos subieron más de 11%', B)]])
+vis('p4', 'sub', 'card', 930, 16, 326, 56, roles={"Values": [F_meas('Último dato (texto)')]},
+    objects={"labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "10D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#605E5C'"}}}}}}}], "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]})
+vis('p4', 'kcarne', 'card', 24, 88, 608, 120, roles={"Values": [F_meas('Incidencia carne en alimentos (pp)')]}, title='Puntos de la suba de alimentos que aporta la carne', z=1)
+vis('p4', 'kparte', 'card', 648, 88, 608, 120, roles={"Values": [F_meas('Parte de la carne en alimentos %')]}, title='Parte de la suba de alimentos que explica la carne', z=2)
+vis('p4', 'cortes', 'clusteredBarChart', 24, 224, 620, 480, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Var interanual corte vacuno %')]},
+    title='Carne vacuna: suba de cada corte en 12 meses', sort=(F_meas('Var interanual corte vacuno %'), 'Descending'), z=3)
+vis('p4', 'otras', 'clusteredBarChart', 660, 224, 596, 300, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Var interanual pollo y cerdo %')]},
+    title='Pollo y cerdo: suba en 12 meses', sort=(F_meas('Var interanual pollo y cerdo %'), 'Descending'), z=4)
+textbox('p4', 'insight', 660, 540, 596, 164, [[('Lo que muestran los datos', {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"})], [('La carne aporta 2,84 de los 4,97 puntos de la suba de alimentos. Todos los cortes vacunos subieron entre 11,7% y 29,6%, mientras el pollo entero subió 1,4%. La pregunta que sigue: ¿tiene que ver con el récord de precio de exportación? Está en el tablero del-puerto-al-super.', TXTS)]])
 print('ok', len(M), 'measures')
 wj(f'{OUT}/{NAME}.pbip', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}], "settings": {"enableAutoRecovery": True}})
 w(f'{OUT}/.gitignore', '**/.pbi/localSettings.json\n**/.pbi/cache.abf\n')

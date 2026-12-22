@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "d210d73c44a3f426c940",
+  "position": {
+    "x": 660,
+    "y": 540,
+    "z": 0,
+    "width": 596,
+    "height": 164,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lo que muestran los datos",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "La carne aporta 2,84 de los 4,97 puntos de la suba de alimentos. Todos los cortes vacunos subieron entre 11,7% y 29,6%, mientras el pollo entero subió 1,4%. La pregunta que sigue: ¿tiene que ver con el récord de precio de exportación? Está en el tablero del-puerto-al-super.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
