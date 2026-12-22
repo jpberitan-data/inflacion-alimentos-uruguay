@@ -319,7 +319,8 @@ vis('p4', 'kparte', 'card', 648, 88, 608, 120, roles={"Values": [F_meas('Parte d
 vis('p4', 'cortes', 'clusteredBarChart', 24, 224, 620, 480, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Var interanual corte vacuno %')]},
     title='Carne vacuna: suba de cada corte en 12 meses', sort=(F_meas('Var interanual corte vacuno %'), 'Descending'), z=3)
 vis('p4', 'otras', 'clusteredBarChart', 660, 224, 596, 300, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Var interanual pollo y cerdo %')]},
-    title='Pollo y cerdo: suba en 12 meses', sort=(F_meas('Var interanual pollo y cerdo %'), 'Descending'), z=4)
+    title='Pollo y cerdo: suba en 12 meses', sort=(F_meas('Var interanual pollo y cerdo %'), 'Descending'), z=4,
+    objects={"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#BF8A30'"}}}}}}}]})
 textbox('p4', 'insight', 660, 540, 596, 164, [[('Lo que muestran los datos', {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"})], [('La carne aporta 2,84 de los 4,97 puntos de la suba de alimentos. Todos los cortes vacunos subieron entre 11,7% y 29,6%, mientras el pollo entero subió 1,4%. La pregunta que sigue: ¿tiene que ver con el récord de precio de exportación? Está en el tablero del-puerto-al-super.', TXTS)]])
 print('ok', len(M), 'measures')
 wj(f'{OUT}/{NAME}.pbip', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}], "settings": {"enableAutoRecovery": True}})

@@ -3,7 +3,8 @@
 Qué hace:
 1. Reemplaza el tema por TemaJPBeritan.json (verde y dorado, Roboto).
 2. Genera un fondo por página (franja superior verde, firma, acentos dorados sobre las tarjetas
-   y pie con la fuente) y lo registra como imagen de fondo de la página.
+   pie con la fuente y, si hay tema/clave-colores.json, la línea que explica los colores)
+   y lo registra como imagen de fondo de la página.
 3. Ajusta el título y el subtítulo de cada página para que se lean sobre la franja verde.
 
 Uso:  python aplicar_marca.py <carpeta .Report> <carpeta con Roboto*.ttf> "<texto del pie>" [tema/]
@@ -17,6 +18,9 @@ REPORT, FONTS, PIE = sys.argv[1], sys.argv[2], sys.argv[3]
 TEMA_DIR = sys.argv[4] if len(sys.argv) > 4 else None
 # Monograma JB dorado (tema/logo-jb-dorado.png); si no está, el fondo va sin logo
 LOGO = os.path.join(TEMA_DIR, 'logo-jb-dorado.png') if TEMA_DIR else None
+# Qué marca cada color, por página (tema/clave-colores.json); se dibuja abajo a la izquierda
+CLAVE_F = os.path.join(TEMA_DIR, 'clave-colores.json') if TEMA_DIR else None
+CLAVE = json.load(open(CLAVE_F, encoding='utf-8')) if CLAVE_F and os.path.exists(CLAVE_F) else {}
 LOGO_X, LOGO_H, TXT_X = 22, 54, 66   # el título arranca a la derecha del logo
 S = 2                      # el fondo se dibuja al doble para que se vea nítido
 W, H, BAND = 1280, 720, 80
@@ -94,7 +98,19 @@ def gold_text(img, x, y, text, font, sp=0):
     img.paste(g, (int(x), int(y)), m)
     return tw
 
-def fondo(cards):
+def clave(img, items):
+    """Línea chica abajo a la izquierda que explica qué marca cada color de la página."""
+    if not items: return
+    d = ImageDraw.Draw(img, 'RGBA'); f = fnt(F_REG, 8.5); fm = fnt(F_MED, 8.5); x = 24 * S; y = 707 * S
+    d.text((x, y), 'Colores:', font=fm, fill=(94, 107, 102, 255)); x += d.textlength('Colores:', font=fm) + 8 * S
+    asc = f.getmetrics()[0]
+    for color, txt in items:
+        c = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+        top = y + asc - 8 * S
+        d.rounded_rectangle((x, top, x + 8 * S, top + 8 * S), radius=2 * S, fill=c + (255,)); x += 12 * S
+        d.text((x, y), txt, font=f, fill=(94, 107, 102, 255)); x += d.textlength(txt, font=f) + 14 * S
+
+def fondo(cards, items=None):
     img = Image.new('RGB', (W * S, H * S), PAGE); d = ImageDraw.Draw(img, 'RGBA')
     band = Image.linear_gradient('L').rotate(90, expand=True).resize((W * S, BAND * S))
     img.paste(Image.composite(Image.new('RGB', band.size, DARK_A), Image.new('RGB', band.size, DARK_B), band), (0, 0))
@@ -110,6 +126,7 @@ def fondo(cards):
         d.rounded_rectangle((x * S, (y - 4) * S, (x + w) * S, (y + 2) * S), radius=3 * S, fill=GOLD + (255,))
     f = fnt(F_REG, 8.5); tw = d.textlength(PIE, font=f)
     d.text(((W - 24) * S - tw, 707 * S), PIE, font=f, fill=(94, 107, 102, 255))
+    clave(img, items)
     return img
 
 defn = os.path.join(REPORT, 'definition'); reg = os.path.join(REPORT, 'StaticResources', 'RegisteredResources')
@@ -147,7 +164,7 @@ for pj in sorted(glob.glob(os.path.join(defn, 'pages', '*', 'page.json'))):
                     else: st['color'] = '#1E2A26'
         json.dump(v, open(vj, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     name = f"fondo-{page['name']}.png"
-    fondo(cards).save(os.path.join(reg, name), optimize=True)
+    fondo(cards, CLAVE.get(page.get('displayName'))).save(os.path.join(reg, name), optimize=True)
     items.append({"name": name, "path": name, "type": "Image"})
     lit = lambda s: {"expr": {"Literal": {"Value": s}}}
     page['objects'] = {"background": [{"properties": {
