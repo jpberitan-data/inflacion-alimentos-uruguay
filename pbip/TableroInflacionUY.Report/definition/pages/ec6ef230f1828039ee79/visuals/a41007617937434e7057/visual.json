@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt",
-                      "color": "#14563F",
+                      "color": "#0F3828",
                       "fontFamily": "Roboto"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Los alimentos no suben más que el resto: pesan más. En noviembre de 2026 la inflación de alimentos (4,97%) quedó al nivel de la general (5,04%), después de estar por encima casi todo el período: lo hizo en 117 de los 180 meses desde diciembre de 2011.",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#1E2A26",
+                      "color": "#042315",
                       "fontFamily": "Roboto"
                     }
                   }

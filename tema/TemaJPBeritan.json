@@ -1,50 +1,50 @@
 {
   "name": "TemaJPBeritan",
   "dataColors": [
-    "#1E8463",
-    "#BF8A30",
-    "#8A5FA8",
-    "#4F7DB8",
-    "#C25B4A",
-    "#6F8F84",
-    "#D9B66C",
-    "#2E4A40"
+    "#0F3828",
+    "#C7AB6E",
+    "#1D5A41",
+    "#8C7440",
+    "#A63A2B",
+    "#757566",
+    "#E3D5BA",
+    "#042315"
   ],
-  "foreground": "#1E2A26",
-  "foregroundNeutralSecondary": "#5E6B66",
-  "foregroundNeutralTertiary": "#8A948F",
+  "foreground": "#042315",
+  "foregroundNeutralSecondary": "#4F5E55",
+  "foregroundNeutralTertiary": "#757566",
   "background": "#FFFFFF",
-  "backgroundLight": "#F4F2EC",
-  "backgroundNeutral": "#E3DED2",
-  "tableAccent": "#1E8463",
-  "hyperlink": "#1E8463",
-  "good": "#1A8F4A",
-  "neutral": "#BF8A30",
-  "bad": "#C0392B",
-  "maximum": "#14563F",
-  "center": "#BF8A30",
-  "minimum": "#E6F1EC",
-  "null": "#C8C4BA",
+  "backgroundLight": "#FFFAF4",
+  "backgroundNeutral": "#E3D5BA",
+  "tableAccent": "#0F3828",
+  "hyperlink": "#0F3828",
+  "good": "#1B6B45",
+  "neutral": "#C7AB6E",
+  "bad": "#A63A2B",
+  "maximum": "#0F3828",
+  "center": "#C7AB6E",
+  "minimum": "#F1E9DA",
+  "null": "#E3D5BA",
   "textClasses": {
     "callout": {
       "fontFace": "Roboto",
       "fontSize": 30,
-      "color": "#14302A"
+      "color": "#042315"
     },
     "title": {
       "fontFace": "Roboto Medium",
       "fontSize": 12,
-      "color": "#14302A"
+      "color": "#042315"
     },
     "header": {
       "fontFace": "Roboto Medium",
       "fontSize": 11,
-      "color": "#14302A"
+      "color": "#042315"
     },
     "label": {
       "fontFace": "Roboto",
       "fontSize": 10,
-      "color": "#5E6B66"
+      "color": "#4F5E55"
     }
   },
   "visualStyles": {
@@ -54,7 +54,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F2EC"
+                "color": "#FFFAF4"
               }
             },
             "transparency": 0
@@ -64,7 +64,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F4F2EC"
+                "color": "#FFFAF4"
               }
             },
             "transparency": 0
@@ -90,7 +90,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E3DED2"
+                "color": "#E3D5BA"
               }
             },
             "radius": 6,
@@ -109,7 +109,7 @@
             "fontSize": 11,
             "fontColor": {
               "solid": {
-                "color": "#5E6B66"
+                "color": "#4F5E55"
               }
             }
           }
@@ -126,7 +126,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5E6B66"
+                "color": "#4F5E55"
               }
             },
             "fontFamily": "Roboto",
@@ -137,13 +137,13 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5E6B66"
+                "color": "#4F5E55"
               }
             },
             "fontFamily": "Roboto",
             "gridlineColor": {
               "solid": {
-                "color": "#ECE9E1"
+                "color": "#EADFCB"
               }
             },
             "gridlineStyle": "solid"
@@ -153,7 +153,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5E6B66"
+                "color": "#4F5E55"
               }
             },
             "fontFamily": "Roboto",
@@ -168,7 +168,7 @@
           {
             "color": {
               "solid": {
-                "color": "#14302A"
+                "color": "#042315"
               }
             },
             "fontFamily": "Roboto",
@@ -179,7 +179,7 @@
           {
             "color": {
               "solid": {
-                "color": "#5E6B66"
+                "color": "#4F5E55"
               }
             },
             "fontFamily": "Roboto",
@@ -194,7 +194,7 @@
           {
             "gridHorizontalColor": {
               "solid": {
-                "color": "#ECE9E1"
+                "color": "#EADFCB"
               }
             },
             "rowPadding": 4
@@ -204,7 +204,7 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#5E6B66"
+                "color": "#4F5E55"
               }
             },
             "backColor": {
@@ -220,7 +220,7 @@
             "fontFamily": "Roboto",
             "fontColorPrimary": {
               "solid": {
-                "color": "#1E2A26"
+                "color": "#042315"
               }
             },
             "backColorSecondary": {
@@ -238,7 +238,7 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#5E6B66"
+                "color": "#4F5E55"
               }
             },
             "backColor": {
@@ -254,7 +254,7 @@
             "fontFamily": "Roboto",
             "fontColor": {
               "solid": {
-                "color": "#1E2A26"
+                "color": "#042315"
               }
             }
           }
@@ -273,7 +273,7 @@
             "fontFamily": "Roboto",
             "fontColor": {
               "solid": {
-                "color": "#14302A"
+                "color": "#042315"
               }
             }
           }
@@ -283,7 +283,7 @@
             "fontFamily": "Roboto Medium",
             "fontColor": {
               "solid": {
-                "color": "#14302A"
+                "color": "#042315"
               }
             }
           }

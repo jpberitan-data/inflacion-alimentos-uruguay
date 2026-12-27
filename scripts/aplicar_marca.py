@@ -26,58 +26,58 @@ S = 2                      # el fondo se dibuja al doble para que se vea nítido
 W, H, BAND = 1280, 720, 80
 
 # Paleta de marca (mismos verde y dorado del banner de LinkedIn)
-PAGE = (244, 242, 236); DARK_A = (18, 38, 31); DARK_B = (33, 68, 57)
-GOLD_T = (222, 192, 136); GOLD_B = (186, 152, 90); GOLD = (206, 173, 112)
-OFF = (238, 234, 222); MUTED = '#5E6B66'
+PAGE = (255, 250, 244); DARK_A = (4, 35, 21); DARK_B = (15, 56, 40)
+GOLD_T = (227, 213, 186); GOLD_B = (199, 171, 110); GOLD = (199, 171, 110)
+OFF = (227, 213, 186); MUTED = '#4F5E55'
 
 TEMA = {
   "name": "TemaJPBeritan",
-  "dataColors": ["#1E8463", "#BF8A30", "#8A5FA8", "#4F7DB8", "#C25B4A", "#6F8F84", "#D9B66C", "#2E4A40"],
-  "foreground": "#1E2A26", "foregroundNeutralSecondary": "#5E6B66", "foregroundNeutralTertiary": "#8A948F",
-  "background": "#FFFFFF", "backgroundLight": "#F4F2EC", "backgroundNeutral": "#E3DED2",
-  "tableAccent": "#1E8463", "hyperlink": "#1E8463",
-  "good": "#1A8F4A", "neutral": "#BF8A30", "bad": "#C0392B",
-  "maximum": "#14563F", "center": "#BF8A30", "minimum": "#E6F1EC", "null": "#C8C4BA",
+  "dataColors": ["#0F3828", "#C7AB6E", "#1D5A41", "#8C7440", "#A63A2B", "#757566", "#E3D5BA", "#042315"],
+  "foreground": "#042315", "foregroundNeutralSecondary": "#4F5E55", "foregroundNeutralTertiary": "#757566",
+  "background": "#FFFFFF", "backgroundLight": "#FFFAF4", "backgroundNeutral": "#E3D5BA",
+  "tableAccent": "#0F3828", "hyperlink": "#0F3828",
+  "good": "#1B6B45", "neutral": "#C7AB6E", "bad": "#A63A2B",
+  "maximum": "#0F3828", "center": "#C7AB6E", "minimum": "#F1E9DA", "null": "#E3D5BA",
   "textClasses": {
-    "callout": {"fontFace": "Roboto", "fontSize": 30, "color": "#14302A"},
-    "title": {"fontFace": "Roboto Medium", "fontSize": 12, "color": "#14302A"},
-    "header": {"fontFace": "Roboto Medium", "fontSize": 11, "color": "#14302A"},
-    "label": {"fontFace": "Roboto", "fontSize": 10, "color": "#5E6B66"}
+    "callout": {"fontFace": "Roboto", "fontSize": 30, "color": "#042315"},
+    "title": {"fontFace": "Roboto Medium", "fontSize": 12, "color": "#042315"},
+    "header": {"fontFace": "Roboto Medium", "fontSize": 11, "color": "#042315"},
+    "label": {"fontFace": "Roboto", "fontSize": 10, "color": "#4F5E55"}
   },
   "visualStyles": {
     "page": {"*": {
-      "background": [{"color": {"solid": {"color": "#F4F2EC"}}, "transparency": 0}],
-      "outspace": [{"color": {"solid": {"color": "#F4F2EC"}}, "transparency": 0}]
+      "background": [{"color": {"solid": {"color": "#FFFAF4"}}, "transparency": 0}],
+      "outspace": [{"color": {"solid": {"color": "#FFFAF4"}}, "transparency": 0}]
     }},
     "*": {"*": {
       "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
-      "border": [{"show": True, "color": {"solid": {"color": "#E3DED2"}}, "radius": 6, "width": 1}],
+      "border": [{"show": True, "color": {"solid": {"color": "#E3D5BA"}}, "radius": 6, "width": 1}],
       "dropShadow": [{"show": False}],
-      "title": [{"show": True, "fontFamily": "Roboto Medium", "fontSize": 11, "fontColor": {"solid": {"color": "#5E6B66"}}}],
+      "title": [{"show": True, "fontFamily": "Roboto Medium", "fontSize": 11, "fontColor": {"solid": {"color": "#4F5E55"}}}],
       "padding": [{"top": 10, "bottom": 10, "left": 14, "right": 14}],
-      "categoryAxis": [{"labelColor": {"solid": {"color": "#5E6B66"}}, "fontFamily": "Roboto", "gridlineShow": False}],
-      "valueAxis": [{"labelColor": {"solid": {"color": "#5E6B66"}}, "fontFamily": "Roboto",
-                     "gridlineColor": {"solid": {"color": "#ECE9E1"}}, "gridlineStyle": "solid"}],
-      "legend": [{"labelColor": {"solid": {"color": "#5E6B66"}}, "fontFamily": "Roboto", "position": "TopLeft"}]
+      "categoryAxis": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto", "gridlineShow": False}],
+      "valueAxis": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto",
+                     "gridlineColor": {"solid": {"color": "#EADFCB"}}, "gridlineStyle": "solid"}],
+      "legend": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto", "position": "TopLeft"}]
     }},
     "card": {"*": {
-      "labels": [{"color": {"solid": {"color": "#14302A"}}, "fontFamily": "Roboto", "fontSize": 28}],
-      "categoryLabels": [{"color": {"solid": {"color": "#5E6B66"}}, "fontFamily": "Roboto", "fontSize": 10}]
+      "labels": [{"color": {"solid": {"color": "#042315"}}, "fontFamily": "Roboto", "fontSize": 28}],
+      "categoryLabels": [{"color": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto", "fontSize": 10}]
     }},
     "tableEx": {"*": {
-      "grid": [{"gridHorizontalColor": {"solid": {"color": "#ECE9E1"}}, "rowPadding": 4}],
-      "columnHeaders": [{"fontColor": {"solid": {"color": "#5E6B66"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
-      "values": [{"fontFamily": "Roboto", "fontColorPrimary": {"solid": {"color": "#1E2A26"}},
+      "grid": [{"gridHorizontalColor": {"solid": {"color": "#EADFCB"}}, "rowPadding": 4}],
+      "columnHeaders": [{"fontColor": {"solid": {"color": "#4F5E55"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
+      "values": [{"fontFamily": "Roboto", "fontColorPrimary": {"solid": {"color": "#042315"}},
                   "backColorSecondary": {"solid": {"color": "#FFFFFF"}}}]
     }},
     "pivotTable": {"*": {
-      "columnHeaders": [{"fontColor": {"solid": {"color": "#5E6B66"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
-      "rowHeaders": [{"fontFamily": "Roboto", "fontColor": {"solid": {"color": "#1E2A26"}}}],
+      "columnHeaders": [{"fontColor": {"solid": {"color": "#4F5E55"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
+      "rowHeaders": [{"fontFamily": "Roboto", "fontColor": {"solid": {"color": "#042315"}}}],
       "values": [{"fontFamily": "Roboto"}]
     }},
     "slicer": {"*": {
-      "items": [{"fontFamily": "Roboto", "fontColor": {"solid": {"color": "#14302A"}}}],
-      "header": [{"fontFamily": "Roboto Medium", "fontColor": {"solid": {"color": "#14302A"}}}]
+      "items": [{"fontFamily": "Roboto", "fontColor": {"solid": {"color": "#042315"}}}],
+      "header": [{"fontFamily": "Roboto Medium", "fontColor": {"solid": {"color": "#042315"}}}]
     }},
     "textbox": {"*": {"background": [{"show": False}], "border": [{"show": False}], "dropShadow": [{"show": False}]}}
   }
@@ -102,13 +102,13 @@ def clave(img, items):
     """Línea chica abajo a la izquierda que explica qué marca cada color de la página."""
     if not items: return
     d = ImageDraw.Draw(img, 'RGBA'); f = fnt(F_REG, 8.5); fm = fnt(F_MED, 8.5); x = 24 * S; y = 707 * S
-    d.text((x, y), 'Colores:', font=fm, fill=(94, 107, 102, 255)); x += d.textlength('Colores:', font=fm) + 8 * S
+    d.text((x, y), 'Colores:', font=fm, fill=(79, 94, 85, 255)); x += d.textlength('Colores:', font=fm) + 8 * S
     asc = f.getmetrics()[0]
     for color, txt in items:
         c = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
         top = y + asc - 8 * S
         d.rounded_rectangle((x, top, x + 8 * S, top + 8 * S), radius=2 * S, fill=c + (255,)); x += 12 * S
-        d.text((x, y), txt, font=f, fill=(94, 107, 102, 255)); x += d.textlength(txt, font=f) + 14 * S
+        d.text((x, y), txt, font=f, fill=(79, 94, 85, 255)); x += d.textlength(txt, font=f) + 14 * S
 
 def fondo(cards, items=None):
     img = Image.new('RGB', (W * S, H * S), PAGE); d = ImageDraw.Draw(img, 'RGBA')
@@ -125,7 +125,7 @@ def fondo(cards, items=None):
     for (x, y, w, h) in cards:   # acento dorado sobre cada tarjeta de indicador
         d.rounded_rectangle((x * S, (y - 4) * S, (x + w) * S, (y + 2) * S), radius=3 * S, fill=GOLD + (255,))
     f = fnt(F_REG, 8.5); tw = d.textlength(PIE, font=f)
-    d.text(((W - 24) * S - tw, 707 * S), PIE, font=f, fill=(94, 107, 102, 255))
+    d.text(((W - 24) * S - tw, 707 * S), PIE, font=f, fill=(79, 94, 85, 255))
     clave(img, items)
     return img
 
@@ -139,14 +139,14 @@ if TEMA_DIR:
 report['themeCollection']['customTheme']['name'] = 'TemaJPBeritan.json'
 items = [{"name": "TemaJPBeritan.json", "path": "TemaJPBeritan.json", "type": "CustomTheme"}]
 
-LIGHT_TITLE = '#F4EFE3'
+LIGHT_TITLE = '#FFFAF4'
 for pj in sorted(glob.glob(os.path.join(defn, 'pages', '*', 'page.json'))):
     page = json.load(open(pj)); pdir = os.path.dirname(pj); cards = []
     for vj in glob.glob(os.path.join(pdir, 'visuals', '*', 'visual.json')):
         v = json.load(open(vj)); pos = v['position']; vis = v['visual']; t = vis['visualType']
         if t == 'card' and pos['y'] < BAND:        # subtítulo sobre la franja: texto claro, sin caja
             vis.setdefault('objects', {})['labels'] = [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "10D"}}},
-                "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#D7E2DC'"}}}}}}}]
+                "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#E3D5BA'"}}}}}}}]
             vis['visualContainerObjects'] = {k: [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]
                                              for k in ('background', 'border', 'dropShadow', 'title')}
         elif t == 'card' and pos['height'] < 50:  # línea de variación: ya viene sin caja desde build_pbip.py
@@ -160,8 +160,8 @@ for pj in sorted(glob.glob(os.path.join(defn, 'pages', '*', 'page.json'))):
                 for run in para['textRuns']:
                     st = run.setdefault('textStyle', {}); st['fontFamily'] = 'Roboto'
                     if pos['y'] < BAND: st['color'] = LIGHT_TITLE; st['fontWeight'] = 'normal'; st['fontSize'] = '22pt'
-                    elif st.get('fontWeight') == 'bold': st['color'] = '#14563F'
-                    else: st['color'] = '#1E2A26'
+                    elif st.get('fontWeight') == 'bold': st['color'] = '#0F3828'
+                    else: st['color'] = '#042315'
         json.dump(v, open(vj, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     name = f"fondo-{page['name']}.png"
     fondo(cards, CLAVE.get(page.get('displayName'))).save(os.path.join(reg, name), optimize=True)
