@@ -4,12 +4,12 @@
 
 | Tabla | Tipo | Origen | Filas | Para qué sirve |
 | --- | --- | --- | --- | --- |
-| Calendario | Dimensión (marcada como tabla de fechas) | DAX: `CALENDAR(1/1/2010, 31/12/2027)` | 6.574 días | Eje de tiempo y cálculos interanuales (`DATEADD`). Columnas: Date, InicioMes, Año, Mes (ordenado por MesNum), AñoMesNum. |
+| Calendario | Dimensión (marcada como tabla de fechas) | DAX: `CALENDAR(1/1/2010, fin del último mes con datos)` | 6.178 días | Eje de tiempo y cálculos interanuales (`DATEADD`). Columnas: Date, InicioMes, Año, Mes (ordenado por MesNum), AñoMesNum. |
 | Divisiones | Dimensión | `dim_division.csv` | 14 | Índice general (00) y las 13 divisiones COICOP con su ponderación. |
 | ItemsIPC | Dimensión | `dim_item_ipc.csv` | 668 | Jerarquía completa: división, grupo, clase, subclase y producto, con ponderación, nombre corto y la marca EsAlimentos. |
 | IPC_Divisiones | Hechos | `ipc_divisiones_2010.csv` | 2.688 | Índice mensual del general y de cada división, dic-2010 a nov-2026. |
 | IPC_Detalle | Hechos | `ipc_detalle_2022.csv` | 33.400 | Índice mensual de los 668 ítems, oct-2022 a nov-2026. |
-| Medidas | Tabla de medidas | DAX `ROW("x", 0)` (columna oculta) | 1 | Guarda las 25 medidas, ordenadas en carpetas. |
+| Medidas | Tabla de medidas | DAX `ROW("x", 0)` (columna oculta) | 1 | Guarda las 30 medidas, ordenadas en carpetas. |
 
 ## Relaciones (todas muchos a uno, filtro en una dirección)
 
@@ -94,13 +94,16 @@ RETURN
     IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ), DIVIDE ( Act, Base ) - 1 )
 ```
 
-**Var desde oct-2022 %** — Variación acumulada desde la base del IPC (octubre 2022). Formato: `0.00%`.
+**Var desde oct-2022 %** — Variación acumulada desde la base del IPC (octubre 2022). Antes de ese mes queda en blanco. Formato: `0.00%`.
 
 ```dax
 VAR Act = [Índice]
 VAR Base = CALCULATE ( [Índice], REMOVEFILTERS ( Calendario ), IPC_Divisiones[Fecha] = DATE ( 2022, 10, 1 ) )
 RETURN
-    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ), DIVIDE ( Act, Base ) - 1 )
+    IF (
+        MAX ( IPC_Divisiones[Fecha] ) >= DATE ( 2022, 10, 1 ) && NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ),
+        DIVIDE ( Act, Base ) - 1
+    )
 ```
 
 ### Carpeta: Alimentos vs general
@@ -176,7 +179,7 @@ RETURN
             VAR Pond = CALCULATE ( MAX ( Divisiones[Ponderacion] ) )
             VAR Act = CALCULATE ( [Índice] )
             VAR Ant = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ) )
-            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), Divisiones[CodDivision] = "00" )
+            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), REMOVEFILTERS ( Divisiones ), Divisiones[CodDivision] = "00" )
             RETURN
                 DIVIDE ( Pond * ( Act - Ant ), GenAnt ) * 100
         )
@@ -195,12 +198,18 @@ CALCULATE ( [Incidencia interanual (pp)], Divisiones[CodDivision] = "01" )
 DIVIDE ( [Incidencia Alimentos (pp)], CALCULATE ( [Incidencia interanual (pp)], REMOVEFILTERS ( Divisiones ) ) )
 ```
 
-### Carpeta: Formato
-
-**Color barra división** — Color para resaltar Alimentos en las barras.
+**Var interanual división %** — Suba en 12 meses de cada división. El índice general queda en blanco para no mezclarlo en el ranking. Formato: `0.00%`.
 
 ```dax
-IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) = "01", "#E66C37", "#118DFF" )
+IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) <> "00", [Var interanual %] )
+```
+
+### Carpeta: Formato
+
+**Color barra división** — Verde para Alimentos, beige para el resto.
+
+```dax
+IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) = "01", "#0F3828", "#E3D5BA" )
 ```
 
 ### Carpeta: Detalle alimentos

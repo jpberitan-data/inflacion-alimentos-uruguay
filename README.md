@@ -1,6 +1,6 @@
 # Inflación de alimentos en Uruguay · tablero en Power BI
 
-Tablero de 3 páginas sobre el IPC de Uruguay, con foco en Alimentos y bebidas no alcohólicas. Datos oficiales del INE, de diciembre de 2010 a noviembre de 2026.
+Tablero de 4 páginas sobre el IPC de Uruguay, con foco en Alimentos y bebidas no alcohólicas. Datos oficiales del INE, de diciembre de 2010 a noviembre de 2026.
 
 ## La pregunta de negocio
 
@@ -33,7 +33,7 @@ Los tableros comparten una misma identidad visual: franja superior verde con mi 
 
 - `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
 - `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
-- Para que Power BI Desktop muestre Roboto, la fuente tiene que estar instalada en Windows (es gratuita en Google Fonts). Sin ella, Power BI usa su fuente por defecto.
+- Roboto se ve solo si está instalada en la computadora donde se mira, también en Power BI web (es gratuita en Google Fonts). Sin ella, el tema pasa a Segoe UI o Arial, nunca a una letra con serifa.
 
 ## Parte de la serie «Kilos y pesos» (capítulo 2)
 
@@ -64,13 +64,13 @@ Esquema estrella doble: dos tablas de hechos que comparten el calendario, cada u
 
 | Tabla | Contenido |
 |---|---|
-| `Calendario` | Tabla de fechas en DAX, de 2010 a 2027 |
+| `Calendario` | Tabla de fechas en DAX, de 2010 al último mes con datos |
 | `Divisiones` | Índice general y las 13 divisiones de la canasta, con su ponderación |
 | `ItemsIPC` | Jerarquía completa (división, grupo, clase, subclase, producto), 668 ítems |
 | `IPC_Divisiones` | Índice mensual por división, dic-2010 a nov-2026 |
 | `IPC_Detalle` | Índice mensual de los 668 ítems, oct-2022 a nov-2026 |
 
-Las 25 medidas, explicadas una por una, están en [`docs/modelo-y-medidas.md`](docs/modelo-y-medidas.md).
+Las 30 medidas, explicadas una por una, están en [`docs/modelo-y-medidas.md`](docs/modelo-y-medidas.md).
 
 ## Medida DAX destacada
 
@@ -87,7 +87,7 @@ RETURN
             VAR Pond = CALCULATE ( MAX ( Divisiones[Ponderacion] ) )
             VAR Act = CALCULATE ( [Índice] )
             VAR Ant = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ) )
-            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), Divisiones[CodDivision] = "00" )
+            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), REMOVEFILTERS ( Divisiones ), Divisiones[CodDivision] = "00" )
             RETURN
                 DIVIDE ( Pond * ( Act - Ant ), GenAnt ) * 100
         )

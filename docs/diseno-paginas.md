@@ -1,6 +1,6 @@
 # Diseño del tablero (3 páginas, 16:9, 1280 × 720)
 
-Estética Power BI: fondo de página gris claro (#F3F2F1), visuales en tarjetas blancas con sombra suave y letra Segoe UI. Alimentos va siempre en azul Power BI (#118DFF) y el índice general en gris (#605E5C). En las barras por división, Alimentos se resalta en naranja (#E66C37) con la medida `Color barra división`. Todo esto está en el tema `tema/TemaInflacionUY.json`.
+Estética Power BI: fondo de página gris claro (#F3F2F1), visuales en tarjetas blancas con sombra suave y letra Segoe UI. Alimentos va siempre en azul Power BI (#118DFF) y el índice general en gris (#605E5C). En las barras por división, Alimentos se resalta en verde (#0F3828) sobre beige (#E3D5BA) con la medida `Color barra división`. Todo esto está en el tema `tema/TemaInflacionUY.json`.
 
 ## Mensaje principal
 

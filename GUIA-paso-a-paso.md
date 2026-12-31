@@ -25,7 +25,7 @@ El proyecto se generó a mano, fuera de Power BI Desktop, y no se pudo abrir par
 
 - Que el tema se haya aplicado: fondo gris claro y tarjetas blancas. Si no, aplícalo en Ver > Temas > Buscar temas > `tema/TemaInflacionUY.json`.
 - Que las barras de las páginas 2 y 3 estén ordenadas de mayor a menor (menú … del visual > Ordenar eje).
-- Que en las barras por división Alimentos se vea en naranja. Si no: Formato > Barras > Colores > fx > Valor del campo > `Color barra división`.
+- Que en las barras por división Alimentos se vea en verde oscuro. Si no: Formato > Barras > Colores > fx > Valor del campo > `Color barra división`.
 - Formato de los ejes y etiquetas de datos a tu gusto.
 
 ## 5. Guardar como .pbix
@@ -43,7 +43,7 @@ Si Power BI Desktop muestra un error al abrir el .pbip, arma el mismo tablero en
 
 ```dax
 Calendario =
-VAR Base = CALENDAR ( DATE ( 2010, 1, 1 ), DATE ( 2027, 12, 31 ) )
+VAR Base = CALENDAR ( DATE ( 2010, 1, 1 ), EOMONTH ( MAX ( IPC_Divisiones[Fecha] ), 0 ) )
 RETURN
     ADDCOLUMNS (
         Base,
@@ -59,4 +59,4 @@ RETURN
 5. Nueva tabla `Medidas = ROW ( "x", 0 )` y oculta su columna.
 6. Relaciones, en la vista de modelo: las 4 de `docs/modelo-y-medidas.md`.
 7. Crea las medidas en la tabla `Medidas`, copiando el DAX de `docs/modelo-y-medidas.md`. Ojo con los nombres: algunas medidas usan otras, así que tienen que llamarse exactamente igual.
-8. Aplica el tema y arma las 3 páginas siguiendo `docs/diseno-paginas.md`.
+8. Aplica el tema y arma las 4 páginas siguiendo `docs/diseno-paginas.md`.

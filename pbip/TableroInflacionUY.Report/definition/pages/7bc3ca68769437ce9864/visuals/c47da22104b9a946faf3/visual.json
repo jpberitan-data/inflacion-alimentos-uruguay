@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "c47da22104b9a946faf3",
   "position": {
     "x": 640,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "ItemsIPC.Nombre",
-              "nativeQueryRef": "Nombre"
+              "nativeQueryRef": "Nombre",
+              "displayName": "Producto"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Medidas.Var interanual producto %",
-              "nativeQueryRef": "Var interanual producto %"
+              "nativeQueryRef": "Var interanual producto %",
+              "displayName": "Suba en 12 meses"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Medidas.Incidencia producto (pp)",
-              "nativeQueryRef": "Incidencia producto (pp)"
+              "nativeQueryRef": "Incidencia producto (pp)",
+              "displayName": "Aporte (pp)"
             }
           ]
         }

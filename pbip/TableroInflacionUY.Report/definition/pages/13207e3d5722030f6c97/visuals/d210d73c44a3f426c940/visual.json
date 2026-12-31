@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "d210d73c44a3f426c940",
   "position": {
     "x": 660,
@@ -24,7 +24,7 @@
                       "fontWeight": "bold",
                       "fontSize": "12pt",
                       "color": "#0F3828",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#042315",
-                      "fontFamily": "Roboto"
+                      "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
                     }
                   }
                 ]

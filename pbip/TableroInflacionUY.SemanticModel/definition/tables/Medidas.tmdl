@@ -45,12 +45,15 @@ table Medidas
 		displayFolder: Variaciones
 		lineageTag: 53c41650-ba38-49d7-b491-35a6a9b7c146
 
-	/// Variación acumulada desde la base del IPC (octubre 2022).
+	/// Variación acumulada desde la base del IPC (octubre 2022). Antes de ese mes queda en blanco.
 	measure 'Var desde oct-2022 %' =
 			VAR Act = [Índice]
 			VAR Base = CALCULATE ( [Índice], REMOVEFILTERS ( Calendario ), IPC_Divisiones[Fecha] = DATE ( 2022, 10, 1 ) )
 			RETURN
-			    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ), DIVIDE ( Act, Base ) - 1 )
+			    IF (
+			        MAX ( IPC_Divisiones[Fecha] ) >= DATE ( 2022, 10, 1 ) && NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ),
+			        DIVIDE ( Act, Base ) - 1
+			    )
 		formatString: 0.00%
 		displayFolder: Variaciones
 		lineageTag: 39cc947a-def9-46bf-9ed2-5b1ceb9e13d5
@@ -116,7 +119,7 @@ table Medidas
 			            VAR Pond = CALCULATE ( MAX ( Divisiones[Ponderacion] ) )
 			            VAR Act = CALCULATE ( [Índice] )
 			            VAR Ant = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ) )
-			            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), Divisiones[CodDivision] = "00" )
+			            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), REMOVEFILTERS ( Divisiones ), Divisiones[CodDivision] = "00" )
 			            RETURN
 			                DIVIDE ( Pond * ( Act - Ant ), GenAnt ) * 100
 			        )
@@ -135,8 +138,14 @@ table Medidas
 		displayFolder: Incidencias
 		lineageTag: 1cf10bf1-518d-455a-8f22-409dd7396409
 
-	/// Color para resaltar Alimentos en las barras.
-	measure 'Color barra división' = IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) = "01", "#E66C37", "#118DFF" )
+	/// Suba en 12 meses de cada división. El índice general queda en blanco para no mezclarlo en el ranking.
+	measure 'Var interanual división %' = IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) <> "00", [Var interanual %] )
+		formatString: 0.00%
+		displayFolder: Incidencias
+		lineageTag: 5f83f873-bbc7-4da8-82cb-3c20294c0b35
+
+	/// Verde para Alimentos, beige para el resto.
+	measure 'Color barra división' = IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) = "01", "#0F3828", "#E3D5BA" )
 		displayFolder: Formato
 		lineageTag: 9886991b-682a-4987-84a7-b2c6b2cdb6b3
 

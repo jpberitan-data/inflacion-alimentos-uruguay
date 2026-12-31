@@ -3,11 +3,11 @@
   "dataColors": [
     "#0F3828",
     "#C7AB6E",
-    "#1D5A41",
-    "#8C7440",
-    "#A63A2B",
     "#757566",
     "#E3D5BA",
+    "#8C7440",
+    "#1D5A41",
+    "#A63A2B",
     "#042315"
   ],
   "foreground": "#042315",
@@ -27,22 +27,22 @@
   "null": "#E3D5BA",
   "textClasses": {
     "callout": {
-      "fontFace": "Roboto",
+      "fontFace": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
       "fontSize": 30,
       "color": "#042315"
     },
     "title": {
-      "fontFace": "Roboto Medium",
+      "fontFace": "'Roboto Medium', Roboto, 'Segoe UI Semibold', wf_segoe-ui_semibold, 'Segoe UI', helvetica, arial, sans-serif",
       "fontSize": 12,
       "color": "#042315"
     },
     "header": {
-      "fontFace": "Roboto Medium",
+      "fontFace": "'Roboto Medium', Roboto, 'Segoe UI Semibold', wf_segoe-ui_semibold, 'Segoe UI', helvetica, arial, sans-serif",
       "fontSize": 11,
       "color": "#042315"
     },
     "label": {
-      "fontFace": "Roboto",
+      "fontFace": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
       "fontSize": 10,
       "color": "#4F5E55"
     }
@@ -105,7 +105,7 @@
         "title": [
           {
             "show": true,
-            "fontFamily": "Roboto Medium",
+            "fontFamily": "'Roboto Medium', Roboto, 'Segoe UI Semibold', wf_segoe-ui_semibold, 'Segoe UI', helvetica, arial, sans-serif",
             "fontSize": 11,
             "fontColor": {
               "solid": {
@@ -129,18 +129,19 @@
                 "color": "#4F5E55"
               }
             },
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "gridlineShow": false
           }
         ],
         "valueAxis": [
           {
+            "showAxisTitle": false,
             "labelColor": {
               "solid": {
                 "color": "#4F5E55"
               }
             },
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "gridlineColor": {
               "solid": {
                 "color": "#EADFCB"
@@ -156,7 +157,7 @@
                 "color": "#4F5E55"
               }
             },
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "position": "TopLeft"
           }
         ]
@@ -171,7 +172,7 @@
                 "color": "#042315"
               }
             },
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontSize": 28
           }
         ],
@@ -182,7 +183,7 @@
                 "color": "#4F5E55"
               }
             },
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontSize": 10
           }
         ]
@@ -212,12 +213,12 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Roboto Medium"
+            "fontFamily": "'Roboto Medium', Roboto, 'Segoe UI Semibold', wf_segoe-ui_semibold, 'Segoe UI', helvetica, arial, sans-serif"
           }
         ],
         "values": [
           {
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontColorPrimary": {
               "solid": {
                 "color": "#042315"
@@ -246,12 +247,12 @@
                 "color": "#FFFFFF"
               }
             },
-            "fontFamily": "Roboto Medium"
+            "fontFamily": "'Roboto Medium', Roboto, 'Segoe UI Semibold', wf_segoe-ui_semibold, 'Segoe UI', helvetica, arial, sans-serif"
           }
         ],
         "rowHeaders": [
           {
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontColor": {
               "solid": {
                 "color": "#042315"
@@ -261,7 +262,17 @@
         ],
         "values": [
           {
-            "fontFamily": "Roboto"
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
           }
         ]
       }
@@ -270,7 +281,7 @@
       "*": {
         "items": [
           {
-            "fontFamily": "Roboto",
+            "fontFamily": "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
             "fontColor": {
               "solid": {
                 "color": "#042315"
@@ -280,7 +291,7 @@
         ],
         "header": [
           {
-            "fontFamily": "Roboto Medium",
+            "fontFamily": "'Roboto Medium', Roboto, 'Segoe UI Semibold', wf_segoe-ui_semibold, 'Segoe UI', helvetica, arial, sans-serif",
             "fontColor": {
               "solid": {
                 "color": "#042315"

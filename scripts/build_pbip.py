@@ -61,8 +61,8 @@ csv_table('ItemsIPC', 'dim_item_ipc.csv', [('CodItem', TXT), ('Nivel', TXT), ('N
 csv_table('IPC_Divisiones', 'ipc_divisiones_2010.csv', [('Fecha', DATE), ('CodDivision', TXT), ('Indice', NUM)], hidden_cols=('Fecha', 'CodDivision'), fmts={'Indice': '0.00'})
 csv_table('IPC_Detalle', 'ipc_detalle_2022.csv', [('Fecha', DATE), ('CodItem', TXT), ('Indice', NUM)], hidden_cols=('Fecha', 'CodItem'), fmts={'Indice': '0.00'})
 
-# Calendario (DAX calculated table, daily, fixed range)
-cal_src = '''VAR Base = CALENDAR ( DATE ( 2010, 1, 1 ), DATE ( 2027, 12, 31 ) )
+# Calendario (tabla calculada DAX, diaria, hasta el último mes con datos: si sigue de largo, DATEADD no corre los 12 meses y las variaciones dan 0)
+cal_src = '''VAR Base = CALENDAR ( DATE ( 2010, 1, 1 ), EOMONTH ( MAX ( IPC_Divisiones[Fecha] ), 0 ) )
 RETURN
     ADDCOLUMNS (
         Base,
@@ -113,7 +113,10 @@ m('Var desde oct-2022 %', 'Variaciones', '0.00%', '''
 VAR Act = [Índice]
 VAR Base = CALCULATE ( [Índice], REMOVEFILTERS ( Calendario ), IPC_Divisiones[Fecha] = DATE ( 2022, 10, 1 ) )
 RETURN
-    IF ( NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ), DIVIDE ( Act, Base ) - 1 )''', 'Variación acumulada desde la base del IPC (octubre 2022).')
+    IF (
+        MAX ( IPC_Divisiones[Fecha] ) >= DATE ( 2022, 10, 1 ) && NOT ISBLANK ( Act ) && NOT ISBLANK ( Base ),
+        DIVIDE ( Act, Base ) - 1
+    )''', 'Variación acumulada desde la base del IPC (octubre 2022). Antes de ese mes queda en blanco.')
 for lab, cod in [('General', '00'), ('Alimentos', '01')]:
     m(f'Var interanual {lab} %', 'Alimentos vs general', '0.00%', f'CALCULATE ( [Var interanual %], Divisiones[CodDivision] = "{cod}" )')
     m(f'Var mensual {lab} %', 'Alimentos vs general', '0.00%', f'CALCULATE ( [Var mensual %], Divisiones[CodDivision] = "{cod}" )')
@@ -134,15 +137,16 @@ RETURN
             VAR Pond = CALCULATE ( MAX ( Divisiones[Ponderacion] ) )
             VAR Act = CALCULATE ( [Índice] )
             VAR Ant = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ) )
-            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), Divisiones[CodDivision] = "00" )
+            VAR GenAnt = CALCULATE ( [Índice], DATEADD ( Calendario[Date], -12, MONTH ), REMOVEFILTERS ( Divisiones ), Divisiones[CodDivision] = "00" )
             RETURN
                 DIVIDE ( Pond * ( Act - Ant ), GenAnt ) * 100
         )
     )''', 'Puntos de la inflación interanual general que aporta cada división. Suma de divisiones = inflación general. Válida desde oct-2023 (necesita 12 meses dentro de la base 2022).')
 m('Incidencia Alimentos (pp)', 'Incidencias', '0.00', 'CALCULATE ( [Incidencia interanual (pp)], Divisiones[CodDivision] = "01" )')
 m('Peso de Alimentos en la inflación %', 'Incidencias', '0%', 'DIVIDE ( [Incidencia Alimentos (pp)], CALCULATE ( [Incidencia interanual (pp)], REMOVEFILTERS ( Divisiones ) ) )')
+m('Var interanual división %', 'Incidencias', '0.00%', 'IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) <> "00", [Var interanual %] )', 'Suba en 12 meses de cada división. El índice general queda en blanco para no mezclarlo en el ranking.')
 m('Color barra división', 'Formato', '', '''
-IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) = "01", "#E66C37", "#118DFF" )''', 'Color para resaltar Alimentos en las barras.')
+IF ( SELECTEDVALUE ( Divisiones[CodDivision] ) = "01", "#0F3828", "#E3D5BA" )''', 'Verde para Alimentos, beige para el resto.')
 m('Índice ítem', 'Detalle alimentos', '0.00', '''
 VAR UltFecha = MAX ( IPC_Detalle[Fecha] )
 RETURN
@@ -232,15 +236,14 @@ w(f'{SM}/definition/relationships.tmdl', ''.join(f"relationship {g()}\n\tfromCol
 S = 'https://developer.microsoft.com/json-schemas/fabric/item/report'
 wj(f'{RP}/definition.pbir', {"$schema": f"{S}/definitionProperties/1.0.0/schema.json", "version": "4.0", "datasetReference": {"byPath": {"path": f"../{NAME}.SemanticModel"}}})
 wj(f'{RP}/.platform', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json", "metadata": {"type": "Report", "displayName": NAME}, "config": {"version": "2.0", "logicalId": g()}})
-wj(f'{RP}/definition/version.json', {"$schema": f"{S}/definition/versionMetadata/1.0.0/schema.json", "version": "1.0.0"})
+wj(f'{RP}/definition/version.json', {"$schema": f"{S}/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
 theme = json.load(open(sys.argv[2]))
 wj(f'{RP}/StaticResources/RegisteredResources/TemaInflacionUY.json', theme)
 wj(f'{RP}/StaticResources/SharedResources/BaseThemes/CY24SU06.json', theme)
 wj(f'{RP}/definition/report.json', {
-    "$schema": f"{S}/definition/report/1.0.0/schema.json",
+    "$schema": f"{S}/definition/report/2.0.0/schema.json",
     "themeCollection": {"baseTheme": {"name": "CY24SU06", "reportVersionAtImport": "5.55", "type": "SharedResources"},
                         "customTheme": {"name": "TemaInflacionUY.json", "reportVersionAtImport": "5.55", "type": "RegisteredResources"}},
-    "layoutOptimization": "None",
     "resourcePackages": [
         {"name": "SharedResources", "type": "SharedResources", "items": [{"name": "CY24SU06", "path": "BaseThemes/CY24SU06.json", "type": "BaseTheme"}]},
         {"name": "RegisteredResources", "type": "RegisteredResources", "items": [{"name": "TemaInflacionUY.json", "path": "TemaInflacionUY.json", "type": "CustomTheme"}]}],
@@ -249,9 +252,12 @@ wj(f'{RP}/definition/report.json', {
 def F_meas(p): return {"Measure": {"Expression": {"SourceRef": {"Entity": "Medidas"}}, "Property": p}}
 def F_col(t, p): return {"Column": {"Expression": {"SourceRef": {"Entity": t}}, "Property": p}}
 def proj(f):
+    f, nombre = f if isinstance(f, tuple) else (f, None)   # (campo, nombre que se lee)
     k = 'Measure' if 'Measure' in f else 'Column'
     ent = f[k]['Expression']['SourceRef']['Entity']; p = f[k]['Property']
-    return {"field": f, "queryRef": f"{ent}.{p}", "nativeQueryRef": p}
+    r = {"field": f, "queryRef": f"{ent}.{p}", "nativeQueryRef": p}
+    return dict(r, displayName=nombre) if nombre else r
+def lv(v): return {"expr": {"Literal": {"Value": v}}}
 def lit(s): return {"expr": {"Literal": {"Value": "'" + s.replace("'", "''") + "'"}}}
 def vis(page, key, vtype, x, y, wd, ht, roles=None, title=None, sort=None, objects=None, z=0):
     name = hx(page + key)
@@ -263,7 +269,7 @@ def vis(page, key, vtype, x, y, wd, ht, roles=None, title=None, sort=None, objec
     if title:
         v["visualContainerObjects"] = {"title": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "text": lit(title)}}]}
     if vtype != 'textbox': v["drillFilterOtherVisuals"] = True
-    obj = {"$schema": f"{S}/definition/visualContainer/1.0.0/schema.json", "name": name,
+    obj = {"$schema": f"{S}/definition/visualContainer/2.0.0/schema.json", "name": name,
            "position": {"x": x, "y": y, "z": z, "width": wd, "height": ht, "tabOrder": z}, "visual": v}
     wj(f'{RP}/definition/pages/{hx(page)}/visuals/{name}/visual.json', obj)
 def textbox(page, key, x, y, wd, ht, runs):
@@ -274,7 +280,7 @@ SUB = {"fontSize": "11pt", "color": "#605E5C"}
 TXTS = {"fontSize": "12pt", "color": "#252423"}
 pages = [('p1', '1 · Alimentos y general'), ('p2', '2 · Qué empuja'), ('p3', '3 · Adentro de alimentos'), ('p4', '4 · La carne')]
 for pid, disp in pages:
-    wj(f'{RP}/definition/pages/{hx(pid)}/page.json', {"$schema": f"{S}/definition/page/1.0.0/schema.json", "name": hx(pid), "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280})
+    wj(f'{RP}/definition/pages/{hx(pid)}/page.json', {"$schema": f"{S}/definition/page/2.0.0/schema.json", "name": hx(pid), "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280})
 wj(f'{RP}/definition/pages/pages.json', {"$schema": f"{S}/definition/pagesMetadata/1.0.0/schema.json", "pageOrder": [hx(p) for p, _ in pages], "activePageName": hx('p1')})
 
 INS1 = ('Los alimentos no suben más que el resto: pesan más. En noviembre de 2026 la inflación de alimentos (4,97%) quedó al nivel de la general (5,04%), '
@@ -287,40 +293,44 @@ cards = [('k1', 'Var interanual General %', 'Inflación general (12 meses)'), ('
          ('k3', 'Brecha alimentos vs general (pp)', 'Brecha alimentos - general (pp)'), ('k4', 'Acumulado año Alimentos %', 'Alimentos en lo que va del año')]
 for i, (k, meas, t) in enumerate(cards):
     vis('p1', k, 'card', 24 + i * 310, 88, 294, 120, roles={"Values": [F_meas(meas)]}, title=t, z=i + 1)
-vis('p1', 'linea', 'lineChart', 24, 224, 820, 480, roles={"Category": [F_col('Calendario', 'InicioMes')], "Y": [F_meas('Var interanual Alimentos %'), F_meas('Var interanual General %')]},
+vis('p1', 'linea', 'lineChart', 24, 224, 820, 480, roles={"Category": [(F_col('Calendario', 'InicioMes'), 'Mes')], "Y": [F_meas('Var interanual Alimentos %'), F_meas('Var interanual General %')]},
     title='Inflación interanual: alimentos vs general (2011-2026)', z=10)
-vis('p1', 'brecha', 'clusteredColumnChart', 860, 224, 396, 300, roles={"Category": [F_col('Calendario', 'Año')], "Y": [F_meas('Brecha alimentos vs general (pp)')]},
+vis('p1', 'brecha', 'clusteredColumnChart', 860, 224, 396, 268, roles={"Category": [F_col('Calendario', 'Año')], "Y": [F_meas('Brecha alimentos vs general (pp)')]},
     title='Brecha a fin de cada año (pp)', z=11)
-textbox('p1', 'insight', 860, 540, 396, 164, [[('Lo que muestran los datos', {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"})], [(INS1, TXTS)]])
+textbox('p1', 'insight', 860, 504, 396, 200, [[('Lo que muestran los datos', {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"})], [(INS1, TXTS)]])
 # Page 2
 textbox('p2', 'titulo', 24, 12, 1232, 64, [[('Lo que más empuja no es lo que más sube', B)]])
-bar_color = {"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": F_meas('Color barra división')}}}}}]}
-vis('p2', 'incid', 'clusteredBarChart', 24, 88, 640, 616, roles={"Category": [F_col('Divisiones', 'DivisionCorta')], "Y": [F_meas('Incidencia interanual (pp)')]},
+bar_color = {"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": F_meas('Color barra división')}}}}, "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]}
+vis('p2', 'incid', 'clusteredBarChart', 24, 88, 640, 616, roles={"Category": [(F_col('Divisiones', 'DivisionCorta'), 'División')], "Y": [F_meas('Incidencia interanual (pp)')]},
     title='Puntos de la inflación interanual que aporta cada división', sort=(F_meas('Incidencia interanual (pp)'), 'Descending'), objects=bar_color, z=1)
-vis('p2', 'vardiv', 'clusteredBarChart', 680, 88, 576, 400, roles={"Category": [F_col('Divisiones', 'DivisionCorta')], "Y": [F_meas('Var interanual %')]},
-    title='Inflación interanual de cada división', sort=(F_meas('Var interanual %'), 'Descending'), objects=bar_color, z=2)
-vis('p2', 'kinc', 'card', 680, 504, 280, 120, roles={"Values": [F_meas('Incidencia Alimentos (pp)')]}, title='Puntos que aporta Alimentos', z=3)
-vis('p2', 'kpeso', 'card', 976, 504, 280, 120, roles={"Values": [F_meas('Peso de Alimentos en la inflación %')]}, title='Parte de la inflación que explica Alimentos', z=4)
-textbox('p2', 'insight', 680, 636, 576, 68, [[('Alimentos aporta 1,32 de los 5,04 puntos: es la división que más empuja, aunque su suba no sea la más alta. Transporte (7,7%) y Restaurantes (7,5%) suben más, pero pesan menos en la canasta.', TXTS)]])
+vis('p2', 'vardiv', 'clusteredBarChart', 680, 88, 576, 400, roles={"Category": [(F_col('Divisiones', 'DivisionCorta'), 'División')], "Y": [F_meas('Var interanual división %')]},
+    title='Inflación interanual de cada división', sort=(F_meas('Var interanual división %'), 'Descending'), objects=bar_color, z=2)
+vis('p2', 'kinc', 'card', 680, 504, 280, 108, roles={"Values": [F_meas('Incidencia Alimentos (pp)')]}, title='Puntos que aporta Alimentos', z=3)
+vis('p2', 'kpeso', 'card', 976, 504, 280, 108, roles={"Values": [F_meas('Peso de Alimentos en la inflación %')]}, title='Parte que explica Alimentos', z=4)
+textbox('p2', 'insight', 680, 616, 576, 90, [[('Alimentos aporta 1,32 de los 5,04 puntos: es la división que más empuja, aunque su suba no sea la más alta. Transporte (7,7%) y Restaurantes (7,5%) suben más, pero pesan menos en la canasta.', dict(TXTS, fontSize='11pt'))]])
 # Page 3
 textbox('p3', 'titulo', 24, 12, 1232, 64, [[('Adentro de alimentos, manda la carne', B)]])
-vis('p3', 'clases', 'clusteredBarChart', 24, 88, 600, 400, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Incidencia clase (pp)')]},
-    title='Puntos de la inflación de alimentos que aporta cada clase', sort=(F_meas('Incidencia clase (pp)'), 'Descending'), z=1)
-vis('p3', 'tabla', 'tableEx', 640, 88, 616, 616, roles={"Values": [F_col('ItemsIPC', 'Nombre'), F_meas('Var interanual producto %'), F_meas('Incidencia producto (pp)')]},
+vis('p3', 'clases', 'clusteredBarChart', 24, 88, 600, 400, roles={"Category": [(F_col('ItemsIPC', 'Nombre'), 'Clase')], "Y": [F_meas('Incidencia clase (pp)')]},
+    title='Puntos de la inflación de alimentos que aporta cada clase', sort=(F_meas('Incidencia clase (pp)'), 'Descending'), z=1,
+    objects={"labels": [{"properties": {"show": lv('true')}}], "valueAxis": [{"properties": {"show": lv('false')}}],   # las 15 clases sin barra vertical: el valor va en la etiqueta
+             "categoryAxis": [{"properties": {"showAxisTitle": lv('false'), "fontSize": lv('9D'), "preferredCategoryWidth": lv('20D'), "innerPadding": lv('20L')}}]})
+vis('p3', 'tabla', 'tableEx', 640, 88, 616, 616, roles={"Values": [(F_col('ItemsIPC', 'Nombre'), 'Producto'), (F_meas('Var interanual producto %'), 'Suba en 12 meses'), (F_meas('Incidencia producto (pp)'), 'Aporte (pp)')]},
     title='Productos: suba en 12 meses y aporte (pp)', sort=(F_meas('Incidencia producto (pp)'), 'Descending'), z=2)
-vis('p3', 'acum', 'lineChart', 24, 504, 600, 200, roles={"Category": [F_col('Calendario', 'InicioMes')], "Y": [F_meas('Var desde oct-2022 Alimentos %'), F_meas('Var desde oct-2022 General %')]},
+vis('p3', 'acum', 'lineChart', 24, 504, 600, 200, roles={"Category": [(F_col('Calendario', 'InicioMes'), 'Mes')], "Y": [F_meas('Var desde oct-2022 Alimentos %'), F_meas('Var desde oct-2022 General %')]},
     title='Suba acumulada desde octubre 2022', z=3)
 # Page 4: la carne (lleva la historia al capítulo siguiente)
+# Los dos gráficos van de 0 a 35% para que las barras se puedan comparar entre sí; si un corte pasa de 35%, subir el tope
+misma_escala = {"labels": [{"properties": {"show": lv('true')}}], "valueAxis": [{"properties": {"start": lv('0D'), "end": lv('0.35D')}}]}
 textbox('p4', 'titulo', 24, 12, 900, 64, [[('Todos los cortes vacunos subieron más de 11%', B)]])
 vis('p4', 'sub', 'card', 930, 16, 326, 56, roles={"Values": [F_meas('Último dato (texto)')]},
     objects={"labels": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "10D"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#605E5C'"}}}}}}}], "categoryLabels": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]})
 vis('p4', 'kcarne', 'card', 24, 88, 608, 120, roles={"Values": [F_meas('Incidencia carne en alimentos (pp)')]}, title='Puntos de la suba de alimentos que aporta la carne', z=1)
 vis('p4', 'kparte', 'card', 648, 88, 608, 120, roles={"Values": [F_meas('Parte de la carne en alimentos %')]}, title='Parte de la suba de alimentos que explica la carne', z=2)
-vis('p4', 'cortes', 'clusteredBarChart', 24, 224, 620, 480, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Var interanual corte vacuno %')]},
-    title='Carne vacuna: suba de cada corte en 12 meses', sort=(F_meas('Var interanual corte vacuno %'), 'Descending'), z=3)
-vis('p4', 'otras', 'clusteredBarChart', 660, 224, 596, 300, roles={"Category": [F_col('ItemsIPC', 'Nombre')], "Y": [F_meas('Var interanual pollo y cerdo %')]},
+vis('p4', 'cortes', 'clusteredBarChart', 24, 224, 620, 480, roles={"Category": [(F_col('ItemsIPC', 'Nombre'), 'Corte')], "Y": [F_meas('Var interanual corte vacuno %')]},
+    title='Carne vacuna: suba de cada corte en 12 meses', sort=(F_meas('Var interanual corte vacuno %'), 'Descending'), z=3, objects=misma_escala)
+vis('p4', 'otras', 'clusteredBarChart', 660, 224, 596, 300, roles={"Category": [(F_col('ItemsIPC', 'Nombre'), 'Producto')], "Y": [F_meas('Var interanual pollo y cerdo %')]},
     title='Pollo y cerdo: suba en 12 meses', sort=(F_meas('Var interanual pollo y cerdo %'), 'Descending'), z=4,
-    objects={"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": {"Literal": {"Value": "'#C7AB6E'"}}}}}}}]})
+    objects=dict(misma_escala, dataPoint=[{"properties": {"fill": {"solid": {"color": lv("'#C7AB6E'")}}}}]))
 textbox('p4', 'insight', 660, 540, 596, 164, [[('Lo que muestran los datos', {"fontWeight": "bold", "fontSize": "12pt", "color": "#252423"})], [('La carne aporta 2,84 de los 4,97 puntos de la suba de alimentos. Todos los cortes vacunos subieron entre 11,7% y 29,6%, mientras el pollo entero subió 1,4%. La pregunta que sigue: ¿tiene que ver con el récord de precio de exportación? Está en el tablero del-puerto-al-super.', TXTS)]])
 print('ok', len(M), 'measures')
 wj(f'{OUT}/{NAME}.pbip', {"$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}], "settings": {"enableAutoRecovery": True}})

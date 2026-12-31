@@ -30,19 +30,23 @@ PAGE = (255, 250, 244); DARK_A = (4, 35, 21); DARK_B = (15, 56, 40)
 GOLD_T = (227, 213, 186); GOLD_B = (199, 171, 110); GOLD = (199, 171, 110)
 OFF = (227, 213, 186); MUTED = '#4F5E55'
 
+# Roboto se ve solo donde está instalada. La lista de respaldo evita que Power BI caiga en una letra con serifa.
+ROBOTO = "Roboto, 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
+ROBOTO_M = "'Roboto Medium', Roboto, 'Segoe UI Semibold', wf_segoe-ui_semibold, 'Segoe UI', helvetica, arial, sans-serif"
+
 TEMA = {
   "name": "TemaJPBeritan",
-  "dataColors": ["#0F3828", "#C7AB6E", "#1D5A41", "#8C7440", "#A63A2B", "#757566", "#E3D5BA", "#042315"],
+  "dataColors": ["#0F3828", "#C7AB6E", "#757566", "#E3D5BA", "#8C7440", "#1D5A41", "#A63A2B", "#042315"],
   "foreground": "#042315", "foregroundNeutralSecondary": "#4F5E55", "foregroundNeutralTertiary": "#757566",
   "background": "#FFFFFF", "backgroundLight": "#FFFAF4", "backgroundNeutral": "#E3D5BA",
   "tableAccent": "#0F3828", "hyperlink": "#0F3828",
   "good": "#1B6B45", "neutral": "#C7AB6E", "bad": "#A63A2B",
   "maximum": "#0F3828", "center": "#C7AB6E", "minimum": "#F1E9DA", "null": "#E3D5BA",
   "textClasses": {
-    "callout": {"fontFace": "Roboto", "fontSize": 30, "color": "#042315"},
-    "title": {"fontFace": "Roboto Medium", "fontSize": 12, "color": "#042315"},
-    "header": {"fontFace": "Roboto Medium", "fontSize": 11, "color": "#042315"},
-    "label": {"fontFace": "Roboto", "fontSize": 10, "color": "#4F5E55"}
+    "callout": {"fontFace": ROBOTO, "fontSize": 30, "color": "#042315"},
+    "title": {"fontFace": ROBOTO_M, "fontSize": 12, "color": "#042315"},
+    "header": {"fontFace": ROBOTO_M, "fontSize": 11, "color": "#042315"},
+    "label": {"fontFace": ROBOTO, "fontSize": 10, "color": "#4F5E55"}
   },
   "visualStyles": {
     "page": {"*": {
@@ -53,31 +57,31 @@ TEMA = {
       "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
       "border": [{"show": True, "color": {"solid": {"color": "#E3D5BA"}}, "radius": 6, "width": 1}],
       "dropShadow": [{"show": False}],
-      "title": [{"show": True, "fontFamily": "Roboto Medium", "fontSize": 11, "fontColor": {"solid": {"color": "#4F5E55"}}}],
+      "title": [{"show": True, "fontFamily": ROBOTO_M, "fontSize": 11, "fontColor": {"solid": {"color": "#4F5E55"}}}],
       "padding": [{"top": 10, "bottom": 10, "left": 14, "right": 14}],
-      "categoryAxis": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto", "gridlineShow": False}],
-      "valueAxis": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto",
+      "categoryAxis": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": ROBOTO, "gridlineShow": False}],
+      "valueAxis": [{"showAxisTitle": False, "labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": ROBOTO,
                      "gridlineColor": {"solid": {"color": "#EADFCB"}}, "gridlineStyle": "solid"}],
-      "legend": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto", "position": "TopLeft"}]
+      "legend": [{"labelColor": {"solid": {"color": "#4F5E55"}}, "fontFamily": ROBOTO, "position": "TopLeft"}]
     }},
     "card": {"*": {
-      "labels": [{"color": {"solid": {"color": "#042315"}}, "fontFamily": "Roboto", "fontSize": 28}],
-      "categoryLabels": [{"color": {"solid": {"color": "#4F5E55"}}, "fontFamily": "Roboto", "fontSize": 10}]
+      "labels": [{"color": {"solid": {"color": "#042315"}}, "fontFamily": ROBOTO, "fontSize": 28}],
+      "categoryLabels": [{"color": {"solid": {"color": "#4F5E55"}}, "fontFamily": ROBOTO, "fontSize": 10}]
     }},
     "tableEx": {"*": {
       "grid": [{"gridHorizontalColor": {"solid": {"color": "#EADFCB"}}, "rowPadding": 4}],
-      "columnHeaders": [{"fontColor": {"solid": {"color": "#4F5E55"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
-      "values": [{"fontFamily": "Roboto", "fontColorPrimary": {"solid": {"color": "#042315"}},
+      "columnHeaders": [{"fontColor": {"solid": {"color": "#4F5E55"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": ROBOTO_M}],
+      "values": [{"fontFamily": ROBOTO, "fontColorPrimary": {"solid": {"color": "#042315"}},
                   "backColorSecondary": {"solid": {"color": "#FFFFFF"}}}]
     }},
     "pivotTable": {"*": {
-      "columnHeaders": [{"fontColor": {"solid": {"color": "#4F5E55"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": "Roboto Medium"}],
-      "rowHeaders": [{"fontFamily": "Roboto", "fontColor": {"solid": {"color": "#042315"}}}],
-      "values": [{"fontFamily": "Roboto"}]
+      "columnHeaders": [{"fontColor": {"solid": {"color": "#4F5E55"}}, "backColor": {"solid": {"color": "#FFFFFF"}}, "fontFamily": ROBOTO_M}],
+      "rowHeaders": [{"fontFamily": ROBOTO, "fontColor": {"solid": {"color": "#042315"}}}],
+      "values": [{"fontFamily": ROBOTO, "backColorPrimary": {"solid": {"color": "#FFFFFF"}}, "backColorSecondary": {"solid": {"color": "#FFFFFF"}}}]
     }},
     "slicer": {"*": {
-      "items": [{"fontFamily": "Roboto", "fontColor": {"solid": {"color": "#042315"}}}],
-      "header": [{"fontFamily": "Roboto Medium", "fontColor": {"solid": {"color": "#042315"}}}]
+      "items": [{"fontFamily": ROBOTO, "fontColor": {"solid": {"color": "#042315"}}}],
+      "header": [{"fontFamily": ROBOTO_M, "fontColor": {"solid": {"color": "#042315"}}}]
     }},
     "textbox": {"*": {"background": [{"show": False}], "border": [{"show": False}], "dropShadow": [{"show": False}]}}
   }
@@ -140,8 +144,13 @@ report['themeCollection']['customTheme']['name'] = 'TemaJPBeritan.json'
 items = [{"name": "TemaJPBeritan.json", "path": "TemaJPBeritan.json", "type": "CustomTheme"}]
 
 LIGHT_TITLE = '#FFFAF4'
+val = lambda s: {"expr": {"Literal": {"Value": s}}}
+margen = lambda arriba, abajo, lados: [{"properties": {"top": val(f"{arriba}D"), "bottom": val(f"{abajo}D"), "left": val(f"{lados}D"), "right": val(f"{lados}D")}}]
 for pj in sorted(glob.glob(os.path.join(defn, 'pages', '*', 'page.json'))):
     page = json.load(open(pj)); pdir = os.path.dirname(pj); cards = []
+    # tarjetas chicas de variación de esta página: la tarjeta que las contiene les deja lugar abajo
+    todas = [json.load(open(x)) for x in glob.glob(os.path.join(pdir, 'visuals', '*', 'visual.json'))]
+    chicas = [x['position'] for x in todas if x['visual']['visualType'] == 'card' and x['position']['height'] < 50]
     for vj in glob.glob(os.path.join(pdir, 'visuals', '*', 'visual.json')):
         v = json.load(open(vj)); pos = v['position']; vis = v['visual']; t = vis['visualType']
         if t == 'card' and pos['y'] < BAND:        # subtítulo sobre la franja: texto claro, sin caja
@@ -149,16 +158,31 @@ for pj in sorted(glob.glob(os.path.join(defn, 'pages', '*', 'page.json'))):
                 "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#E3D5BA'"}}}}}}}]
             vis['visualContainerObjects'] = {k: [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]
                                              for k in ('background', 'border', 'dropShadow', 'title')}
+            vis['objects']['categoryLabels'] = [{"properties": {"show": val("false")}}]
+            vis['visualContainerObjects']['padding'] = margen(0, 0, 0)
         elif t == 'card' and pos['height'] < 50:  # línea de variación: ya viene sin caja desde build_pbip.py
-            pass
+            vis['visualContainerObjects']['padding'] = margen(0, 0, 0)
         elif t == 'card':
             cards.append((pos['x'], pos['y'], pos['width'], pos['height']))
+            # el título ya dice qué es: sin el nombre de la medida, que además tapaba la línea de variación
+            vis.setdefault('objects', {})['categoryLabels'] = [{"properties": {"show": val("false")}}]
+            if any(pos['x'] <= c['x'] < pos['x'] + pos['width'] and pos['y'] <= c['y'] < pos['y'] + pos['height'] for c in chicas):
+                vis.setdefault('visualContainerObjects', {})['padding'] = margen(10, 34, 14)
+        elif t == 'slicer':                       # filtro: un solo rótulo (el encabezado) y lugar para la lista
+            tit = vis.get('visualContainerObjects', {}).get('title', [{}])[0].get('properties', {}).get('text')
+            if tit:
+                vis.setdefault('objects', {})['header'] = [{"properties": {"show": val("true"), "text": tit, "textSize": val("10D")}}]
+                vis['visualContainerObjects']['title'] = [{"properties": {"show": val("false")}}]
+                vis['visualContainerObjects']['padding'] = margen(4, 4, 10)
         elif t == 'textbox':
             if pos['y'] < BAND and pos['x'] == 24 and LOGO and os.path.exists(LOGO):
                 pos['x'] = TXT_X; pos['width'] -= TXT_X - 24      # deja lugar al logo
+            if pos['y'] < BAND:                   # el título entra en un renglón también con la letra de respaldo, sin tocar la línea de la firma
+                pos['y'] = 8
+                vis.setdefault('visualContainerObjects', {})['padding'] = [{"properties": dict(margen(0, 10, 14)[0]['properties'], right=val('0D'))}]
             for para in vis['objects']['general'][0]['properties']['paragraphs']:
                 for run in para['textRuns']:
-                    st = run.setdefault('textStyle', {}); st['fontFamily'] = 'Roboto'
+                    st = run.setdefault('textStyle', {}); st['fontFamily'] = ROBOTO
                     if pos['y'] < BAND: st['color'] = LIGHT_TITLE; st['fontWeight'] = 'normal'; st['fontSize'] = '22pt'
                     elif st.get('fontWeight') == 'bold': st['color'] = '#0F3828'
                     else: st['color'] = '#042315'
