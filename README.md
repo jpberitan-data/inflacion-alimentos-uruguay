@@ -14,9 +14,9 @@ Dentro de alimentos, la carne explica más de la mitad de la suba y la fruta la 
 
 ## Vista previa
 
-![Página Resumen](capturas/vista-previa-resumen.png)
+![Página 1: Los alimentos no suben más: pesan más](capturas/vista-previa-resumen.png)
 
-> Vista previa aproximada de la página Resumen, dibujada con los datos reales del tablero. No es una captura de Power BI; las capturas reales se suman al guardar el .pbix.
+> Vista previa aproximada de la página 1, dibujada con los datos reales del tablero. No es una captura de Power BI; las capturas reales se suman al guardar el .pbix.
 
 ## Páginas
 
@@ -29,7 +29,7 @@ Cada página tiene como título su conclusión, para que el tablero se lea como 
 
 ## Diseño
 
-Los tableros comparten una misma identidad visual: franja superior verde con mi monograma y la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. La jerarquía es simple: el número manda, los títulos de cada panel van en gris y las tablas tienen encabezados livianos. Los colores de las series (verde, dorado y violeta) se eligieron para distinguirse también con daltonismo.
+Los tableros comparten una misma identidad visual: franja superior verde con mi monograma y la firma, acentos dorados sobre los indicadores, fondo cálido y tipografía Roboto. La jerarquía es simple: el número manda, los títulos de cada panel van en gris y las tablas tienen encabezados livianos. Los colores de las series (verde, dorado, gris y beige) son los de la marca.
 
 - `tema/TemaJPBeritan.json`: tema de Power BI con la paleta, la tipografía y el estilo de tarjetas, tablas y ejes.
 - `scripts/aplicar_marca.py`: aplica el tema, genera el fondo de cada página (con el logo de `tema/logo-jb-dorado.png`) y ajusta títulos y subtítulos.
